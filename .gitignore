@@ -31,3 +31,6 @@ Thumbs.db
 .cache/
 
 /src/generated/prisma
+
+# Notes de session personnelles (ne concernent pas le projet)
+docs/claude_session.txt

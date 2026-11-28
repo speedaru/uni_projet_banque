@@ -52,6 +52,18 @@ function maskedCardNumber() {
   return `${randomInt(4, 5)}${digits(4)}*******${digits(4)}`;
 }
 
+// Période couverte par les données de démonstration : les 5 derniers mois jusqu'à aujourd'hui.
+// Relative à la date du jour (et non figée) pour que les écrans par défaut — 4 mois glissants
+// sur l'accueil et les statistiques — restent remplis quelle que soit la date de la démo.
+const MONTHS_OF_DATA = 5;
+
+function dataRange(today = new Date()): [Date, Date] {
+  const to = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  const from = new Date(to);
+  from.setUTCMonth(from.getUTCMonth() - MONTHS_OF_DATA);
+  return [from, to];
+}
+
 // Jours ouvrés entre deux dates (inclus)
 function businessDays(from: Date, to: Date) {
   const days: Date[] = [];
@@ -95,7 +107,7 @@ async function seedBusinessData() {
   let transactionCount = 0;
   let unpaidCount = 0;
 
-  const days = businessDays(new Date('2026-06-01'), new Date('2026-09-22'));
+  const days = businessDays(...dataRange());
 
   for (const entreprise of entreprises) {
     for (const day of days) {
@@ -148,6 +160,14 @@ async function seedBusinessData() {
 }
 
 async function main() {
+  // Garde-fou : ces comptes et ces données sont publics et documentés dans le README.
+  // Les exécuter sur le serveur de production créerait des accès admin/PO triviaux.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(
+      'Le seed de démonstration ne doit jamais être exécuté en production (NODE_ENV=production).',
+    );
+  }
+
   for (const { siren, raisonSociale } of entreprises) {
     await prisma.entreprise.upsert({
       where: { siren },

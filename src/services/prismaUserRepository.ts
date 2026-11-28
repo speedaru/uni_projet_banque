@@ -43,6 +43,9 @@ export const prismaUserRepository: UserRepository = {
     });
   },
 
+  // Règle de gestion : supprimer un compte client supprime son accès au portail, mais jamais
+  // l'entreprise ni ses données comptables (remises, transactions, impayés), qui restent
+  // consultables par le Product Owner. Un nouveau compte peut être recréé sur le même SIREN.
   async deleteClient(id) {
     const result = await prisma.utilisateur.deleteMany({ where: { id, role: 'client' } });
     return result.count > 0;

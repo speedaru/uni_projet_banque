@@ -35,12 +35,16 @@ Contrôle d'accès (Epic 7) : le client ne voit que les données de son SIREN (y
 
 À installer sur votre machine avant de pouvoir travailler sur le projet :
 
-| Outil                                              | Version conseillée        | À quoi ça sert                                                                                                              |
-| -------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                     | LTS la plus récente (20+) | Exécute le serveur Express et tous les outils du projet (npm, TypeScript, Prisma...)                                        |
-| npm                                                | Fourni avec Node.js       | Gestionnaire de paquets — installe toutes les dépendances du projet                                                         |
-| [Git](https://git-scm.com/)                        | Récente                   | Gestion de version, travail en branches/PR                                                                                  |
-| [PostgreSQL](https://www.postgresql.org/download/) | 15+                       | Base de données relationnelle utilisée en local pour développer (une instance séparée tourne aussi sur le VPS pour la prod) |
+| Outil                                              | Version conseillée  | À quoi ça sert                                                                                                              |
+| -------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Node.js](https://nodejs.org/)                     | **24 ou plus**      | Exécute le serveur Express et tous les outils du projet (npm, TypeScript, Prisma...)                                        |
+| npm                                                | Fourni avec Node.js | Gestionnaire de paquets — installe toutes les dépendances du projet                                                         |
+| [Git](https://git-scm.com/)                        | Récente             | Gestion de version, travail en branches/PR                                                                                  |
+| [PostgreSQL](https://www.postgresql.org/download/) | 15+                 | Base de données relationnelle utilisée en local pour développer (une instance séparée tourne aussi sur le VPS pour la prod) |
+
+> ⚠️ **Node 24 minimum, ce n'est pas indicatif** : avec Node 20 ou 22 (npm 10), `npm ci` refuse le
+> `package-lock.json` du projet et l'installation échoue. C'est aussi la version utilisée par
+> l'intégration continue.
 
 **TypeScript** n'a pas besoin d'être installé séparément : il sera ajouté comme dépendance du projet (`npm install` s'en chargera). Si vous utilisez VS Code, le support TypeScript est déjà intégré, aucune extension n'est nécessaire pour ça.
 
@@ -55,11 +59,19 @@ Installez :
 ### Vérifier votre installation
 
 ```bash
-node -v      # doit afficher v20.x ou plus récent
+node -v      # doit afficher v24.x ou plus récent
 npm -v
 git --version
 psql --version
 ```
+
+### En cas de problème
+
+| Symptôme                                                                                  | Solution                                                                                                                    |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci` échoue en parlant du `package-lock.json`                                         | Vous êtes en Node 20 ou 22 : installez Node 24 (voir Prérequis)                                                             |
+| Erreurs TypeScript du type `Property 'utilisateur' does not exist on type 'PrismaClient'` | Le client Prisma n'est pas généré (il n'est pas versionné) : lancez `npx prisma generate`                                   |
+| `npx prettier --check .` signale des dizaines de fichiers juste après un clone            | Différence de fins de ligne Windows : c'est déjà géré par `.gitattributes` et `.prettierrc.json`, relancez `npm run format` |
 
 ## Installation
 
@@ -171,6 +183,9 @@ Pas de format imposé (pas de préfixe Epic/US obligatoire) — un message clair
 - [`docs/scope-and-stack.fr.md`](docs/scope-and-stack.fr.md) — périmètre fonctionnel, stack technique, modèle de données, stratégie de tests, déploiement (version française)
 - [`docs/scope-and-stack.md`](docs/scope-and-stack.md) — même contenu, version anglaise (référence pour `CLAUDE.md`)
 - [`docs/equipe-et-planning.md`](docs/equipe-et-planning.md) — rôles de l'équipe, responsabilités, phases du projet et planning
+- [`docs/planning-gantt.md`](docs/planning-gantt.md) — macro-planning du projet sous forme de diagramme de Gantt
+- [`docs/reports/`](docs/reports/) — revues de code et points d'avancement datés
+- [`docs/todo.md`](docs/todo.md) — tâches en attente issues de la dernière revue (qui fait quoi ensuite)
 - [`docs/`](docs/) — documents fournis par le Product Owner (sujet, spécifications fonctionnelles, backlog produit)
 - [`CLAUDE.md`](CLAUDE.md) — conventions de développement (nommage, style de code, workflow Git)
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — pipeline d'intégration continue

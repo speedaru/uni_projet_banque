@@ -1534,10 +1534,6 @@ img {
   line-height: 1;
 }
 
-.a-venir {
-  font-style: italic;
-}
-
 /* 13. Responsive ----------------------------------------------------------- */
 @media (max-width: 1100px) {
   /* Menu en icônes seules : le libellé reste lisible par les lecteurs d'écran */

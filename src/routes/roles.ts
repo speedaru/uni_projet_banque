@@ -6,11 +6,11 @@ import { requireRole } from '../middlewares/requireRole';
 // Données supplémentaires de la page d'accueil (ex. indicateurs du PO et du client)
 export type HomeLoader = (req: Request) => Promise<Record<string, unknown>>;
 
-// Crée le routeur d'un espace (admin, po ou client) : contrôle d'accès, page d'accueil,
-// écrans déjà développés (`pages`), puis une page « à venir » pour les autres écrans du menu.
+// Crée le routeur d'un espace (admin, po ou client) : contrôle d'accès, page d'accueil
+// et écrans de l'espace (`pages`).
 export function createRoleRouter(role: Role, pages?: Router, loadHome?: HomeLoader) {
   const router = Router();
-  const [home, ...links] = navigation[role];
+  const [home] = navigation[role];
 
   // Toutes les URL de l'espace sont réservées à son profil (Epic 7)
   router.use(home.href, requireRole(role));
@@ -31,13 +31,6 @@ export function createRoleRouter(role: Role, pages?: Router, loadHome?: HomeLoad
 
   if (pages) {
     router.use(pages);
-  }
-
-  // Écrans pas encore développés (ignorés si `pages` a déjà répondu)
-  for (const link of links) {
-    router.get(link.href, (_req, res) => {
-      res.render('a-venir', { titre: link.label });
-    });
   }
 
   return router;

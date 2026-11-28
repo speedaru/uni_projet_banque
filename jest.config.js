@@ -4,5 +4,6 @@ module.exports = {
   testEnvironment: 'node',
   roots: ['<rootDir>/src', '<rootDir>/tests'],
   testMatch: ['**/*.test.ts'],
-  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts'],
+  // Le client Prisma généré n'est pas du code du projet : il fausserait la couverture
+  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts', '!src/generated/**'],
 };

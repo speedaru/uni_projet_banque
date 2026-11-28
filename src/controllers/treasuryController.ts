@@ -61,7 +61,7 @@ export function createTreasuryController(treasury: TreasuryRepository, renderPdf
         totals: sumTreasury(rows),
         exportParams: { ...params, tri: sort.key, ordre: sort.order },
         // Données du graphique d'évolution (Epic 1, US7) : 4 derniers mois, mêmes entreprises
-        chartDataUrl: `${req.path.replace(/\/tresorerie$/, '/statistiques/donnees')}?${new URLSearchParams(
+        chartDataUrl: `${(req.baseUrl + req.path).replace(/\/tresorerie$/, '/statistiques/donnees')}?${new URLSearchParams(
           {
             periode: '4mois',
             ...(params.siren ? { siren: params.siren } : {}),

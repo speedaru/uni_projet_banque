@@ -1,6 +1,8 @@
+import connectPgSimple from 'connect-pg-simple';
 import express, { NextFunction, Request, Response } from 'express';
 import session from 'express-session';
 import path from 'node:path';
+import { Pool } from 'pg';
 
 import { formatAmount, formatIsoDate } from './lib/format';
 import { icon } from './lib/icons';
@@ -44,6 +46,20 @@ export function createApp({
   renderPdf = puppeteerPdfRenderer,
 }: AppDependencies = {}) {
   const app = express();
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  // Le secret de session ne doit jamais avoir de valeur par défaut en production :
+  // on préfère un démarrage qui échoue à une application qui tourne avec un secret public.
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (isProduction && !sessionSecret) {
+    throw new Error('SESSION_SECRET est obligatoire en production (voir .env.example).');
+  }
+
+  // Derrière le reverse proxy Nginx : sans cela Express ne voit que du HTTP en interne
+  // et refuserait d'envoyer le cookie de session marqué « secure ».
+  if (isProduction) {
+    app.set('trust proxy', 1);
+  }
 
   // En-têtes de sécurité de base (pas de « X-Powered-By: Express », pas d'affichage en iframe)
   app.disable('x-powered-by');
@@ -73,12 +89,28 @@ export function createApp({
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json());
 
+  // En production les sessions sont stockées dans PostgreSQL : le stockage en mémoire
+  // par défaut déconnecterait tout le monde à chaque redémarrage (déploiement, `pm2 restart`)
+  // et ne libère jamais la mémoire des sessions expirées.
+  // En développement et dans les tests, on garde la mémoire : aucune base n'est nécessaire.
+  const PgStore = connectPgSimple(session);
+  const sessionStore = isProduction
+    ? new PgStore({
+        pool: new Pool({ connectionString: process.env.DATABASE_URL }),
+        createTableIfMissing: true,
+      })
+    : undefined;
+
   app.use(
     session({
-      secret: process.env.SESSION_SECRET ?? 'change-me',
+      store: sessionStore,
+      secret: sessionSecret ?? 'secret-de-developpement',
       resave: false,
       saveUninitialized: false,
-      cookie: { httpOnly: true, sameSite: 'lax' },
+      // secure : cookie envoyé uniquement en HTTPS une fois déployé.
+      // sameSite « lax » : le navigateur n'envoie pas le cookie sur une requête POST
+      // venant d'un autre site, ce qui bloque les attaques CSRF sur nos formulaires.
+      cookie: { httpOnly: true, sameSite: 'lax', secure: isProduction },
     }),
   );
 

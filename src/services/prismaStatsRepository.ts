@@ -21,6 +21,9 @@ export const prismaStatsRepository: StatsRepository = {
   async evolution(filters) {
     // Format de la période : mois « AAAA-MM » ou jour « AAAA-MM-JJ »
     const format = filters.granularity === 'month' ? 'YYYY-MM' : 'YYYY-MM-DD';
+    // Règle de gestion : une transaction est impayée si (et seulement si) une ligne « Impaye »
+    // lui est rattachée — même définition que l'écran de recherche des impayés.
+    // Le chiffre d'affaires est donc le cumul des transactions qui ne sont pas impayées.
     const rows = await prisma.$queryRaw<
       {
         period: string;
@@ -30,10 +33,11 @@ export const prismaStatsRepository: StatsRepository = {
       }[]
     >`
       SELECT to_char(r."dateTraitement", ${format}) AS period,
-             -SUM(CASE WHEN t.montant < 0 THEN t.montant ELSE 0 END) AS "unpaidAmount",
-             COUNT(*) FILTER (WHERE t.montant < 0)::int AS "unpaidCount",
-             SUM(CASE WHEN t.montant > 0 THEN t.montant ELSE 0 END) AS revenue
+             -SUM(CASE WHEN i.id IS NOT NULL THEN t.montant ELSE 0 END) AS "unpaidAmount",
+             COUNT(*) FILTER (WHERE i.id IS NOT NULL)::int AS "unpaidCount",
+             SUM(CASE WHEN i.id IS NULL THEN t.montant ELSE 0 END) AS revenue
       FROM "Transaction" t
+      LEFT JOIN "Impaye" i ON i."transactionId" = t.id
       JOIN "Remise" r ON r.id = t."remiseId"
       JOIN "Entreprise" e ON e.siren = r.siren
       WHERE ${conditions(filters)}
@@ -48,6 +52,8 @@ export const prismaStatsRepository: StatsRepository = {
     }));
   },
 
+  // Répartition des impayés par motif. Les montants des impayés sont négatifs en base,
+  // d'où le signe « - » pour présenter un montant positif dans le camembert.
   async byMotif(filters) {
     const rows = await prisma.$queryRaw<
       { code: string; libelle: string; count: number; amount: Prisma.Decimal }[]
