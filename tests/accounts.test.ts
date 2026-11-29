@@ -12,35 +12,35 @@ const validForm = {
 };
 
 describe('validateClientAccount', () => {
-  it('accepte un formulaire valide', () => {
+  test('formulaire valide', () => {
     expect(validateClientAccount(validForm)).toEqual([]);
   });
 
-  it('exige l’accord du Product Owner', () => {
+  test('accord PO obligatoire', () => {
     expect(validateClientAccount({ ...validForm, poAgreement: false })).toContain(
       "L'accord du Product Owner est obligatoire.",
     );
   });
 
-  it.each(['12345678', '1234567890', '12345678a'])('refuse le SIREN %s', (siren) => {
+  test.each(['12345678', '1234567890', '12345678a'])('siren invalide : %s', (siren) => {
     expect(validateClientAccount({ ...validForm, siren })).toContain(
       'Le SIREN doit contenir exactement 9 chiffres.',
     );
   });
 
-  it('refuse une raison sociale de plus de 20 caractères', () => {
+  test('raison sociale max 20 caracteres', () => {
     expect(validateClientAccount({ ...validForm, raisonSociale: 'x'.repeat(21) })).toHaveLength(1);
   });
 
-  it('refuse un mot de passe trop court', () => {
+  test('mot de passe trop court', () => {
     expect(validateClientAccount({ ...validForm, password: 'court' })).toHaveLength(1);
   });
 });
 
-describe('Écran admin « Comptes clients »', () => {
+describe('ecran admin comptes clients', () => {
   const form = { ...validForm, poAgreement: 'on' };
 
-  it('liste les comptes clients existants', async () => {
+  test('la liste affiche les comptes existants', async () => {
     const { app } = createTestApp();
     const response = await (await loginAs(app, 'admin')).get('/admin/comptes');
 
@@ -49,7 +49,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(response.text).toContain('123456789');
   });
 
-  it('crée un compte client qui peut ensuite se connecter', async () => {
+  test('creation puis connexion du compte', async () => {
     const { app } = createTestApp();
     const admin = await loginAs(app, 'admin');
 
@@ -64,7 +64,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(login.headers.location).toBe('/client');
   });
 
-  it('refuse la création sans l’accord du PO', async () => {
+  test('pas de creation sans accord PO', async () => {
     const { app } = createTestApp();
     const admin = await loginAs(app, 'admin');
 
@@ -78,7 +78,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(response.text).not.toContain('motdepasse');
   });
 
-  it('refuse un identifiant déjà utilisé', async () => {
+  test('login deja pris', async () => {
     const { app } = createTestApp();
     const admin = await loginAs(app, 'admin');
 
@@ -91,7 +91,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(response.text).toContain('déjà utilisé');
   });
 
-  it('supprime un compte client avec l’accord du PO', async () => {
+  test('suppression avec accord PO', async () => {
     const { app, users } = createTestApp();
     const admin = await loginAs(app, 'admin');
     const [client] = await users.listClients();
@@ -105,7 +105,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(await users.listClients()).toHaveLength(0);
   });
 
-  it('refuse la suppression sans l’accord du PO', async () => {
+  test('pas de suppression sans accord', async () => {
     const { app, users } = createTestApp();
     const admin = await loginAs(app, 'admin');
     const [client] = await users.listClients();
@@ -119,7 +119,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(await users.listClients()).toHaveLength(1);
   });
 
-  it('ne permet pas de supprimer un compte admin ou PO', async () => {
+  test('un admin ne peut pas se supprimer', async () => {
     const { app, users } = createTestApp();
     const admin = await loginAs(app, 'admin');
     const adminUser = await users.findByLogin('admin');
@@ -133,7 +133,7 @@ describe('Écran admin « Comptes clients »', () => {
     expect(await users.findByLogin('admin')).not.toBeNull();
   });
 
-  it('interdit l’écran aux autres profils', async () => {
+  test('interdit aux autres profils', async () => {
     const { app } = createTestApp();
     const po = await loginAs(app, 'po');
 
