@@ -3,8 +3,10 @@ import request from 'supertest';
 import { createLoginThrottle, LOCK_DURATION_MS } from '../src/services/loginThrottle';
 import { createTestApp, loginAs } from './helpers/testApp';
 
+// Dernière passe (finition) : throttle de connexion, pages d'erreur, accueil.
+
 describe('loginThrottle', () => {
-  it('bloque au 3e échec puis débloque après la durée de blocage', () => {
+  test('bloque au 3e échec, se débloque après LOCK_DURATION_MS', () => {
     let now = 0;
     const throttle = createLoginThrottle(() => now);
 
@@ -19,7 +21,7 @@ describe('loginThrottle', () => {
     expect(throttle.remainingLock('client')).toBe(0);
   });
 
-  it('remet le compteur à zéro après une connexion réussie', () => {
+  test('un succès remet le compteur à 0', () => {
     const throttle = createLoginThrottle(() => 0);
 
     throttle.recordFailure('po');
@@ -31,10 +33,10 @@ describe('loginThrottle', () => {
   });
 });
 
-describe('Pages d’erreur et sécurité', () => {
+describe('pages erreur + headers', () => {
   const { app } = createTestApp();
 
-  it('affiche une page 404 pour une adresse inconnue', async () => {
+  test('404 sur une URL inconnue', async () => {
     const response = await request(app).get('/cette-page-n-existe-pas');
 
     expect(response.status).toBe(404);
@@ -42,16 +44,16 @@ describe('Pages d’erreur et sécurité', () => {
     expect(response.text).toContain('href="/connexion"');
   });
 
-  it('propose le retour à l’accueil de son espace sur une 404 une fois connecté', async () => {
+  test('404 avec retour vers son espace quand connecté', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/inconnu');
 
     expect(response.status).toBe(404);
-    // Apostrophe encodée par EJS dans le HTML
+    // EJS encode l apostrophe
     expect(response.text).toContain('Retour à l&#39;accueil');
     expect(response.text).toContain('class="bouton bouton-principal" href="/po"');
   });
 
-  it('envoie les en-têtes de sécurité et masque Express', async () => {
+  test('security headers + x-powered-by removed', async () => {
     const response = await request(app).get('/connexion');
 
     expect(response.headers['x-content-type-options']).toBe('nosniff');
@@ -60,34 +62,34 @@ describe('Pages d’erreur et sécurité', () => {
   });
 });
 
-describe('Accueil et évolution de la trésorerie', () => {
+describe('accueil + evolution tresorerie', () => {
   const { app } = createTestApp();
 
-  it('affiche les indicateurs sur l’accueil du PO', async () => {
+  test('indicateurs sur l accueil PO', async () => {
     const response = await (await loginAs(app, 'po')).get('/po');
 
     expect(response.text).toContain("En un coup d'œil");
     expect(response.text).toContain('Solde global');
     expect(response.text).toContain('Comptes en négatif');
-    // Solde global de toutes les remises de test : 150,50 + 20 - 220 + 945
+    // 150,50 + 20 - 220 + 945
     expect(response.text).toContain('895,50 €');
   });
 
-  it('limite les indicateurs du client à son entreprise', async () => {
+  test('client limité à son entreprise', async () => {
     const response = await (await loginAs(app, 'client')).get('/client');
 
-    // Remises de Boutique Démo : 150,50 + 20
+    // 150,50 + 20
     expect(response.text).toContain('170,50 €');
     expect(response.text).not.toContain('Comptes en négatif');
   });
 
-  it('n’affiche pas d’indicateurs métier à l’admin', async () => {
+  test('pas d indicateurs métier pour l admin', async () => {
     const response = await (await loginAs(app, 'admin')).get('/admin');
 
     expect(response.text).not.toContain("En un coup d'œil");
   });
 
-  it('branche le graphique d’évolution de la trésorerie (Epic 1, US7)', async () => {
+  test('graphique evolution branché (Epic 1 US7)', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/tresorerie?siren=552100554');
 
     expect(response.text).toContain(

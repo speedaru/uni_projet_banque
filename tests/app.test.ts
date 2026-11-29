@@ -2,8 +2,9 @@ import request from 'supertest';
 
 import { createTestApp } from './helpers/testApp';
 
+// smoke test du routeur racine
 describe('GET /', () => {
-  it('redirige vers l’écran de connexion', async () => {
+  test('redirect to /connexion', async () => {
     const { app } = createTestApp();
     const response = await request(app).get('/');
 

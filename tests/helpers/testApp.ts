@@ -20,7 +20,8 @@ import type {
 } from '../../src/services/unpaidRepository';
 import type { UserRecord, UserRepository } from '../../src/services/userRepository';
 
-// Version en mémoire du UserRepository : les tests tournent sans PostgreSQL (CI comprise)
+// Dépôt utilisateur en mémoire : comme ça les tests tournent sans PostgreSQL, même en CI.
+// Hachage bcrypt round 4, assez pour tester sans perdre une seconde par test.
 export function createMemoryUserRepository(): UserRepository & { companies: Map<string, string> } {
   const users: UserRecord[] = [];
   const companies = new Map<string, string>([['123456789', 'Boutique Démo']]);
@@ -65,7 +66,8 @@ export function createMemoryUserRepository(): UserRepository & { companies: Map<
   };
 }
 
-// Remises de test : SIREN, raison sociale, date de valeur, montants des transactions
+// Jeu de remises minimal pour les tests : volontairement petit et fixe.
+// 4 remises / 3 entreprises, dont une avec un montant négatif.
 export const testRemises = [
   {
     numero: 'R000001',
@@ -97,7 +99,7 @@ export const testRemises = [
   },
 ];
 
-// Version en mémoire du RemiseRepository (tri par date décroissante, comme en base)
+// Implémentation mémoire de RemiseRepository, même ordre que la requête SQL (date desc)
 export function createMemoryRemiseRepository(): RemiseRepository {
   return {
     async search({ siren, raisonSociale, dateDebut, dateFin, numero }, { page, pageSize }) {
@@ -200,7 +202,7 @@ export const testUnpaid: UnpaidRow[] = [
   },
 ];
 
-// Version en mémoire du UnpaidRepository
+// Implémentation mémoire de UnpaidRepository
 export function createMemoryUnpaidRepository(): UnpaidRepository {
   const matching = (filters: UnpaidFilters) =>
     testUnpaid.filter(
@@ -247,8 +249,8 @@ export function createMemoryUnpaidRepository(): UnpaidRepository {
   };
 }
 
-// Version en mémoire du StatsRepository : impayés = testUnpaid, chiffre d'affaires = montants
-// positifs de testRemises, regroupés par mois ou par jour de la date de remise
+// StatsRepository en mémoire. Impayés = testUnpaid, CA = montants positifs des remises.
+// Regroupement par mois ou par jour selon la granularité, comme le repository Prisma.
 export function createMemoryStatsRepository(): StatsRepository {
   const inScope = (
     { siren, raisonSociale, dateDebut, dateFin }: StatsFilters,
@@ -306,12 +308,12 @@ export function createMemoryStatsRepository(): StatsRepository {
   };
 }
 
-// Générateur de PDF factice : renvoie le HTML du rapport préfixé d'un en-tête PDF,
-// ce qui permet de vérifier le contenu sans lancer de navigateur
+// Faux rendu PDF : on préfixe le HTML d'un en-tête bidon. Ça évite de lancer Chromium
+// juste pour vérifier le contenu d'un rapport.
 export const fakePdfRenderer: PdfRenderer = async (html, { landscape }) =>
   Buffer.from(`%PDF-FAKE landscape=${landscape}\n${html}`);
 
-// Version en mémoire du TreasuryRepository, même logique de cumul que la requête SQL
+// TreasuryRepository en mémoire, on refait le cumul de la requête SQL
 export function createMemoryTreasuryRepository(): TreasuryRepository {
   return {
     async findAnnouncements({ siren, raisonSociale, dateValeur }) {
@@ -355,7 +357,7 @@ export function createTestApp() {
 
 const passwords: Record<Role, string> = { admin: 'admin123', po: 'po123', client: 'client123' };
 
-// Renvoie un agent Supertest (qui garde le cookie de session) connecté avec le profil demandé
+// Agent Supertest déjà connecté (il conserve le cookie de session)
 export async function loginAs(app: ReturnType<typeof createApp>, role: Role) {
   const agent = request.agent(app);
   await agent.post('/connexion').type('form').send({ login: role, password: passwords[role] });

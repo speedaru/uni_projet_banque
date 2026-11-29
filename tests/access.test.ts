@@ -2,12 +2,14 @@ import request from 'supertest';
 
 import { createTestApp, loginAs } from './helpers/testApp';
 
-// Contrôle d'accès par profil (Epic 7)
-describe('Contrôle d’accès', () => {
+// Epic 7 : le middleware requireRole doit renvoyer chacun dans SON espace.
+// On couvre aussi les routes d'export, ce sont les plus faciles à oublier.
+
+describe('access control', () => {
   const { app } = createTestApp();
 
-  it.each(['/admin', '/admin/comptes', '/po', '/po/remises', '/client', '/client/impayes'])(
-    'un visiteur non connecté qui ouvre %s est renvoyé vers la connexion',
+  test.each(['/admin', '/admin/comptes', '/po', '/po/remises', '/client', '/client/impayes'])(
+    'anonyme sur %s -> /connexion',
     async (url) => {
       const response = await request(app).get(url);
 
@@ -16,8 +18,8 @@ describe('Contrôle d’accès', () => {
     },
   );
 
-  it.each(['/po', '/po/tresorerie', '/client', '/client/remises'])(
-    'l’admin qui tente d’ouvrir %s est renvoyé sur sa page d’admin (TS4)',
+  test.each(['/po', '/po/tresorerie', '/client', '/client/remises'])(
+    'admin sur %s -> /admin (TS4)',
     async (url) => {
       const response = await (await loginAs(app, 'admin')).get(url);
 
@@ -26,25 +28,25 @@ describe('Contrôle d’accès', () => {
     },
   );
 
-  it('le client ne peut pas ouvrir l’espace PO', async () => {
+  test('client sur /po/remises -> /client', async () => {
     const response = await (await loginAs(app, 'client')).get('/po/remises');
 
     expect(response.headers.location).toBe('/client');
   });
 
-  it('le client ne peut pas ouvrir l’espace admin', async () => {
+  test('client sur /admin/comptes -> /client', async () => {
     const response = await (await loginAs(app, 'client')).get('/admin/comptes');
 
     expect(response.headers.location).toBe('/client');
   });
 
-  it('le PO ne peut pas ouvrir l’espace admin', async () => {
+  test('po sur /admin -> /po', async () => {
     const response = await (await loginAs(app, 'po')).get('/admin');
 
     expect(response.headers.location).toBe('/po');
   });
 
-  it('après déconnexion, l’espace n’est plus accessible', async () => {
+  test('après logout, plus accès à l espace', async () => {
     const agent = await loginAs(app, 'po');
     await agent.post('/deconnexion');
 
