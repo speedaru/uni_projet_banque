@@ -127,8 +127,8 @@ dans `src/app.ts`, il reste à l'expliquer dans le livrable.
 `equipe-et-planning.md` §3 et `planning-gantt.md` doivent refléter le plan des livrables
 proposé au §7 de la revue de code (déploiement et livrables dans la marge jusqu'au 15/12).
 
-- [ ] Reporter le plan du §7 de la revue
-- [ ] Mettre à jour le diagramme de Gantt en conséquence
+- [x] Reporter le plan du §7 de la revue
+- [x] Mettre à jour le diagramme de Gantt en conséquence
 
 ## 4. Livrables du sujet (aucun commencé)
 
@@ -136,8 +136,8 @@ proposé au §7 de la revue de code (déploiement et livrables dans la marge jus
 - [ ] **Dossier de conception technique détaillée** (modèle fourni dans `docs/`) : macro-planning,
       architecture, MCD/MPD depuis `prisma/schema.prisma`, description technique par fonction,
       règles de gestion (définition de l'impayé, suppression de compte, devises, sécurité)
-- [ ] **Cahier de tests** : créer `docs/cahier-de-tests.md` (ID, profil, préconditions, étapes,
-      résultat attendu, résultat obtenu), puis un jeu de scénarios par epic, exécutés et consignés
+- [x] **Cahier de tests** : `docs/cahier-de-tests.md` créé, scénarios par epic exécutés et preuves
+      rangées dans `docs/preuves-tests/` (campagne C5 des 28–29/11)
 - [ ] **PowerPoint de bilan** : organisation, déroulement, résultats — à alimenter au fil de l'eau
 - [ ] **Manuel utilisateur en vidéo** : écrire le script maintenant, tourner une fois le site déployé
 - [ ] **Code source commenté** : déjà fait en continu ✅
