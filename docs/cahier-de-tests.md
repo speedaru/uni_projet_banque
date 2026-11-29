@@ -45,7 +45,8 @@ Synthèse de la campagne C5 (dernière exécution de chaque cas) :
 | ---------------------------------- | ----------- | ------- | ------ | ------------ |
 | Cas de tests fonctionnels (§3)     | 56          | 56      | 0      | 0            |
 | Tests manuels complémentaires (§5) | 8           | 7       | 0      | 1            |
-| Tests automatisés Jest (§4)        | 158         | 158     | 0      | 0            |
+| Tests automatisés Jest (§4)        | 162         | 162     | 0      | 0            |
+| Tests d'intégration Prisma (§4)    | 21          | 21      | 0      | 0            |
 
 Cinq anomalies ont été trouvées au fil des campagnes, corrigées puis retestées (§6).
 
@@ -175,7 +176,7 @@ Préconditions : application compilée (`npm run build`), base temporaire suppri
 
 ## 4. Tests automatisés (Jest / Supertest)
 
-Commande : `npm test`. Résultat du 29/11/2026 : **12 suites et 158 tests réussis**.
+Commande : `npm test`. Résultat du 29/11/2026 : **12 suites et 162 tests réussis**.
 
 Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi ses évolutions (voir l'historique Git).
 
@@ -185,18 +186,20 @@ Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi
 | `access.test.ts`              | 14    | Contrôle d'accès par profil                                            |
 | `accounts.test.ts`            | 15    | Validation et écran des comptes clients                                |
 | `navigation.test.ts`          | 19    | Espaces et menus par rôle                                              |
-| `treasury.test.ts`            | 17    | Service et écran de trésorerie                                         |
+| `treasury.test.ts`            | 20    | Service et écran de trésorerie                                         |
 | `remises.test.ts`             | 14    | Service et écran des remises                                           |
 | `unpaid.test.ts`              | 12    | Service et écran des impayés                                           |
 | `stats.test.ts`               | 13    | Service et écran des statistiques                                      |
-| `exports.test.ts`             | 19    | Rapports, CSV, XLS, téléchargements                                    |
+| `exports.test.ts`             | 20    | Rapports, CSV, XLS, téléchargements                                    |
 | `corrections-backlog.test.ts` | 12    | Impayés par motif, titres d'export, export de la synthèse              |
 | `finitions.test.ts`           | 9     | Blocage de connexion, pages d'erreur, accueil, évolution de trésorerie |
 | `app.test.ts`                 | 1     | Page d'accueil                                                         |
 
 Couverture (`npx jest --coverage`) : 87 % des instructions, 72 % des branches, 80 % des fonctions, 88 % des lignes.
 
-**Limite connue** : les 5 dépôts Prisma (accès à la base) ne sont couverts qu'entre 16 % et 31 % des instructions, car les tests utilisent des dépôts en mémoire. Les requêtes réelles ne sont vérifiées que par les parcours N et H ci-dessus.
+**Limite connue** : les 5 dépôts Prisma (accès à la base) ne sont couverts qu'entre 16 % et 31 % des instructions, car les tests unitaires utilisent des dépôts en mémoire.
+
+**Complément (29/11)** : 21 tests d'intégration sur une base PostgreSQL dédiée (`npm run test:integration`, 5 suites) vérifient désormais les requêtes réelles : filtres, cumuls par devise, tri, pagination, règle de suppression de compte. Les tables sont vidées avant chaque suite. La CI lance ces tests après les tests unitaires.
 
 Vérifications statiques du même jour : compilation TypeScript, ESLint et Prettier (sur `src`, `tests`, `views`) sans erreur.
 

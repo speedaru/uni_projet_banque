@@ -18,16 +18,16 @@ Pour le contexte complet (sujet, backlog, choix techniques détaillés, modèle 
 
 ## Fonctionnalités
 
-| Écran                           | Profils    | Contenu                                                                                                                                  |
-| ------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Connexion (Epic 6)              | Tous       | Bouton « œil », bandeau « dernier essai » après 2 échecs, identifiant bloqué 5 min au 3e échec                                           |
-| Accueil                         | PO, Client | Indicateurs : solde global, impayés et taux d'impayés sur 4 mois, comptes en négatif (PO)                                                |
-| Annonces de trésorerie (Epic 1) | PO, Client | Filtres SIREN / raison sociale / date de valeur, tri par SIREN ou montant, soldes négatifs en rouge, graphique d'évolution sur 4 mois    |
-| Recherche de remises (Epic 2)   | PO, Client | Filtres + N° de remise, nombre de résultats, lignes par page, détail des transactions dépliable                                          |
-| Recherche des impayés (Epic 3)  | PO, Client | Filtres + N° de dossier, tri par montant, somme par SIREN (PO), couleurs par tranche de 100 €                                            |
-| Statistiques (Epic 4)           | PO, Client | 4 / 12 mois glissants ou plage de dates, histogramme ou courbe, comparaison au chiffre d'affaires, camembert par motif, impression / PDF |
-| Exports (Epic 5)                | PO, Client | XLS, CSV et PDF de chaque tableau, titre en majuscules et mention « EXTRAIT DU jj/mm/aaaa »                                              |
-| Comptes clients (Epic 7)        | Admin      | Création / suppression de comptes clients avec l'accord du Product Owner                                                                 |
+| Écran                           | Profils    | Contenu                                                                                                                                        |
+| ------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connexion (Epic 6)              | Tous       | Bouton « œil », bandeau « dernier essai » après 2 échecs, identifiant bloqué 5 min au 3e échec                                                 |
+| Accueil                         | PO, Client | Indicateurs : solde global, impayés et taux d'impayés sur 4 mois, comptes en négatif (PO)                                                      |
+| Annonces de trésorerie (Epic 1) | PO, Client | Filtres SIREN / raison sociale / date de valeur / devise, tri par SIREN ou montant, soldes négatifs en rouge, graphique d'évolution sur 4 mois |
+| Recherche de remises (Epic 2)   | PO, Client | Filtres + N° de remise, nombre de résultats, lignes par page, détail des transactions dépliable                                                |
+| Recherche des impayés (Epic 3)  | PO, Client | Filtres + N° de dossier, tri par montant, somme par SIREN (PO), couleurs par tranche de 100 €                                                  |
+| Statistiques (Epic 4)           | PO, Client | 4 / 12 mois glissants ou plage de dates, histogramme ou courbe, comparaison au chiffre d'affaires, camembert par motif, impression / PDF       |
+| Exports (Epic 5)                | PO, Client | XLS, CSV et PDF de chaque tableau, titre en majuscules et mention « EXTRAIT DU jj/mm/aaaa »                                                    |
+| Comptes clients (Epic 7)        | Admin      | Création / suppression de comptes clients avec l'accord du Product Owner                                                                       |
 
 Contrôle d'accès (Epic 7) : le client ne voit que les données de son SIREN (y compris en modifiant l'URL), l'admin n'a accès à aucune donnée métier.
 
@@ -113,18 +113,29 @@ Comptes de démonstration créés par `npm run prisma:seed` (développement loca
 
 ### Scripts npm disponibles
 
-| Commande                 | Effet                                                          |
-| ------------------------ | -------------------------------------------------------------- |
-| `npm run dev`            | Lance le serveur en mode développement (rechargement auto)     |
-| `npm run build`          | Compile le TypeScript vers `dist/`                             |
-| `npm start`              | Lance le serveur compilé (`dist/server.js`)                    |
-| `npm run lint`           | Vérifie le code avec ESLint                                    |
-| `npm run lint:fix`       | Corrige automatiquement ce qui peut l'être                     |
-| `npm run format`         | Formate tout le projet avec Prettier                           |
-| `npm test`               | Lance les tests automatisés (Jest)                             |
-| `npm run prisma:migrate` | Crée/applique une migration de base de données                 |
-| `npm run prisma:seed`    | Recrée les comptes et données de démonstration                 |
-| `npm run prisma:studio`  | Ouvre Prisma Studio (interface visuelle de la base de données) |
+| Commande                   | Effet                                                          |
+| -------------------------- | -------------------------------------------------------------- |
+| `npm run dev`              | Lance le serveur en mode développement (rechargement auto)     |
+| `npm run build`            | Compile le TypeScript vers `dist/`                             |
+| `npm start`                | Lance le serveur compilé (`dist/server.js`)                    |
+| `npm run lint`             | Vérifie le code avec ESLint                                    |
+| `npm run lint:fix`         | Corrige automatiquement ce qui peut l'être                     |
+| `npm run format`           | Formate tout le projet avec Prettier                           |
+| `npm test`                 | Lance les tests unitaires et d'écran (Jest, sans base)         |
+| `npm run test:integration` | Lance les tests des dépôts Prisma sur une base PostgreSQL      |
+| `npm run prisma:migrate`   | Crée/applique une migration de base de données                 |
+| `npm run prisma:seed`      | Recrée les comptes et données de démonstration                 |
+| `npm run compte:creer`     | Crée un compte réel (admin, po ou client) sur la base ciblée   |
+| `npm run prisma:studio`    | Ouvre Prisma Studio (interface visuelle de la base de données) |
+
+Les tests d'intégration tournent sur une base PostgreSQL séparée (les tables sont vidées avant chaque
+suite). Créez une base de test, renseignez `TEST_DATABASE_URL` et appliquez les migrations avant de
+les lancer :
+
+```bash
+TEST_DATABASE_URL="postgresql://user:pass@localhost:5432/banque_test?schema=public" npx prisma migrate deploy
+npm run test:integration
+```
 
 ## Structure du projet
 
@@ -142,7 +153,7 @@ src/
 views/           → templates EJS (admin/, po/, client/ : pages de chaque espace ; partials/ : en-tête, menu, pied de page)
 public/          → fichiers statiques (CSS, JS client)
 prisma/          → schéma de base de données, migrations et seed (comptes et données de démonstration)
-tests/           → tests automatisés (Jest + Supertest) ; helpers/ : application de test sans base de données
+tests/           → tests automatisés ; helpers/ : application de test sans base ; integration/ : dépôts Prisma sur base réelle
 ```
 
 Détail complet de l'architecture dans [`docs/scope-and-stack.fr.md`](docs/scope-and-stack.fr.md#6-architecture-générale).
@@ -185,6 +196,9 @@ Pas de format imposé (pas de préfixe Epic/US obligatoire) — un message clair
 - [`docs/equipe-et-planning.md`](docs/equipe-et-planning.md) — rôles de l'équipe, responsabilités, phases du projet et planning
 - [`docs/planning-gantt.md`](docs/planning-gantt.md) — macro-planning (prévu et réalisé) sous forme de diagramme de Gantt, avec une version image `planning-gantt.png`
 - [`docs/cahier-de-tests.md`](docs/cahier-de-tests.md) — cahier de tests (scénarios, cas, exécutions, anomalies), preuves dans `docs/preuves-tests/`
+- [`docs/securite.md`](docs/securite.md) — choix de sécurité et limites, base du paragraphe « Sécurité » du dossier
+- [`docs/production-comptes.md`](docs/production-comptes.md) — procédure de création des comptes réels de production
+- [`docs/backlog-suivi.md`](docs/backlog-suivi.md) — tableau de backlog et statut réel des user stories
 - [`docs/reports/`](docs/reports/) — revues de code et points d'avancement datés
 - [`docs/todo.md`](docs/todo.md) — tâches en attente issues de la dernière revue (qui fait quoi ensuite)
 - [`docs/`](docs/) — documents fournis par le Product Owner (sujet, spécifications fonctionnelles, backlog produit)

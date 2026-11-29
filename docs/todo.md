@@ -36,10 +36,10 @@ d'infrastructure. C'est le livrable n°1 du sujet et le seul qui ne se rattrape 
 
 **Pourquoi reporté** : c'est une décision d'équipe, pas du code.
 
-- [ ] Décider qui crée le compte Admin et le compte Product Owner en production, et comment
+- [x] Décider qui crée le compte Admin et le compte Product Owner en production, et comment
       (script dédié ? `prisma studio` ? insertion manuelle ?)
-- [ ] Définir les mots de passe réels (le seed de démo est désormais **bloqué** si `NODE_ENV=production`)
-- [ ] Créer les comptes clients de démonstration à présenter au Product Owner
+- [x] Définir les mots de passe réels (le seed de démo est désormais **bloqué** si `NODE_ENV=production`)
+- [x] Créer les comptes clients de démonstration à présenter au Product Owner
 
 **Pour qui** : Technical Leader + Scrum Master. **Estimation** : 1 h.
 
@@ -60,16 +60,16 @@ devises confondues** et l'affichage force « EUR ». Aujourd'hui invisible : le 
 
 Plan proposé :
 
-- [ ] `treasuryService.sumTreasury` → renvoyer **un total par devise** (`{ devise, transactionCount, totalAmount }[]`)
-- [ ] `views/tresorerie.ejs` → une ligne de total par devise dans le `<tfoot>`, et l'indicateur
+- [x] `treasuryService.sumTreasury` → renvoyer **un total par devise** (`{ devise, transactionCount, totalAmount }[]`)
+- [x] `views/tresorerie.ejs` → une ligne de total par devise dans le `<tfoot>`, et l'indicateur
       « Solde total » affiché par devise (ou masqué s'il y en a plusieurs)
-- [ ] `services/export/reports.ts` → `treasuryReport` : une ligne de total par devise ;
+- [x] `services/export/reports.ts` → `treasuryReport` : une ligne de total par devise ;
       `unpaidReport` / `unpaidSummaryReport` : retirer le `'EUR'` codé en dur
-- [ ] Ajouter un **filtre « Devise »** aux écrans trésorerie, remises et impayés
-- [ ] Statistiques : décider si le graphique cumule les devises (à éviter) ou en impose une seule
-- [ ] Page d'accueil (`routes/business.ts`, indicateur `balance`) : même traitement
-- [ ] Faire produire au seed quelques remises en USD/GBP, sinon rien n'est réellement testé
-- [ ] Tests : compléter `tests/treasury.test.ts` et `tests/exports.test.ts` avec un cas multi-devises
+- [x] Ajouter un **filtre « Devise »** aux écrans trésorerie, remises et impayés
+- [x] Statistiques : décider si le graphique cumule les devises (à éviter) ou en impose une seule
+- [x] Page d'accueil (`routes/business.ts`, indicateur `balance`) : même traitement
+- [x] Faire produire au seed quelques remises en USD/GBP, sinon rien n'est réellement testé
+- [x] Tests : compléter `tests/treasury.test.ts` et `tests/exports.test.ts` avec un cas multi-devises
 
 **Pour qui** : un·e développeur·se, en binôme avec le Technical Leader. **Estimation** : ~1 jour.
 
@@ -80,11 +80,11 @@ Postgres dans GitHub Actions). C'est le plus gros trou de qualité du projet : l
 sont couverts entre 15 % et 31 %, et **aucun test ne vérifie une seule requête SQL réelle** — alors
 que les 3 requêtes les plus complexes sont des `$queryRaw` écrites à la main.
 
-- [ ] Ajouter un service `postgres` au workflow GitHub Actions + une `DATABASE_URL` de test
-- [ ] Script de préparation : `prisma migrate deploy` + jeu de données minimal et déterministe
-- [ ] Tests par repository : filtres (SIREN, raison sociale, bornes de dates), cumuls, tri,
+- [x] Ajouter un service `postgres` au workflow GitHub Actions + une `DATABASE_URL` de test
+- [x] Script de préparation : `prisma migrate deploy` + jeu de données minimal et déterministe
+- [x] Tests par repository : filtres (SIREN, raison sociale, bornes de dates), cumuls, tri,
       pagination, et surtout le **filtrage par SIREN du client** sur des données réelles
-- [ ] Séparer les commandes : `npm test` (rapide, sans base) et `npm run test:integration`
+- [x] Séparer les commandes : `npm test` (rapide, sans base) et `npm run test:integration`
 
 **Pour qui** : Nasser (connaît le mieux le code métier). **Estimation** : ~2 jours.
 
@@ -94,9 +94,9 @@ que les 3 requêtes les plus complexes sont des `$queryRaw` écrites à la main.
 mécanique, sans risque fonctionnel, et ça oblige à lire toutes les vues. À faire avant que
 plusieurs personnes modifient le CSS en parallèle, sinon les conflits Git sont garantis.
 
-- [ ] Découper les 1 675 lignes en fichiers thématiques (base / composants / écrans / impression / responsive)
-- [ ] Les charger depuis `views/partials/head.ejs` (ou concaténer, mais garder l'ordre des cascades)
-- [ ] Vérifier chaque écran avant/après, y compris l'affichage mobile et les feuilles d'impression PDF
+- [x] Découper les 1 675 lignes en fichiers thématiques (base / composants / écrans / impression / responsive)
+- [x] Les charger depuis `views/partials/head.ejs` (ou concaténer, mais garder l'ordre des cascades)
+- [x] Vérifier chaque écran avant/après, y compris l'affichage mobile et les feuilles d'impression PDF
 
 **Pour qui** : Développeur·se n°2 (première PR). **Estimation** : ~1 jour.
 
@@ -108,9 +108,9 @@ Le cookie de session est en `sameSite: 'lax'` : le navigateur ne l'envoie pas su
 d'un autre site, ce qui bloque les attaques CSRF sur nos 4 formulaires. Un commentaire a été ajouté
 dans `src/app.ts`, il reste à l'expliquer dans le livrable.
 
-- [ ] Paragraphe « Sécurité » du dossier de conception : sessions, `httpOnly`, `sameSite`, `secure`,
+- [x] Paragraphe « Sécurité » du dossier de conception : sessions, `httpOnly`, `sameSite`, `secure`,
       hachage bcrypt, blocage après 3 échecs, contrôle d'accès par profil
-- [ ] Savoir répondre à la question en soutenance (c'est un classique du jury)
+- [x] Savoir répondre à la question en soutenance (c'est un classique du jury)
 
 **Pour qui** : Technical Leader. **Estimation** : 1 h.
 
@@ -118,9 +118,9 @@ dans `src/app.ts`, il reste à l'expliquer dans le livrable.
 
 ### 3.1 Tableau de backlog GitHub Projects — _revue §8 (Scrum Master)_
 
-- [ ] Créer le tableau et y transposer les US du backlog produit avec le **statut réel**
+- [x] Créer le tableau et y transposer les US du backlog produit avec le **statut réel**
       (épics en « Done », livrables en « To do ») : c'est une pièce du dossier de conception
-- [ ] Y ranger les tâches de ce document, assignées nominativement
+- [x] Y ranger les tâches de ce document, assignées nominativement
 
 ### 3.2 Mettre le planning à jour
 
