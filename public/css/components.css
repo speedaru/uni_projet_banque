@@ -1,0 +1,445 @@
+/* 5. Boutons --------------------------------------------------------------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.bouton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.bouton:active {
+  transform: translateY(1px);
+}
+
+.bouton-principal {
+  background: linear-gradient(180deg, var(--primaire), var(--primaire-fonce));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 91, 234, 0.28);
+}
+
+.bouton-principal:hover {
+  background: var(--primaire-fonce);
+}
+
+.bouton-secondaire {
+  border-color: var(--bordure-forte);
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.bouton-secondaire:hover {
+  background: var(--fond);
+}
+
+.bouton-fantome {
+  background: transparent;
+  color: var(--texte-secondaire);
+}
+
+.bouton-fantome:hover {
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+.bouton-danger {
+  background: var(--danger-clair);
+  color: var(--danger);
+  border-color: #fecdca;
+}
+
+.bouton-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.bouton-petit {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.bouton-large {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  font-size: 1rem;
+}
+
+/* 6. Formulaires ----------------------------------------------------------- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.formulaire label {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.formulaire label small {
+  color: var(--texte-discret);
+  font-weight: 400;
+}
+
+.formulaire .bouton {
+  margin-top: 1.25rem;
+}
+
+/* Champ avec icône à gauche */
+.champ-icone {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.champ-icone > .icone {
+  position: absolute;
+  left: 0.8rem;
+  color: var(--texte-discret);
+  pointer-events: none;
+}
+
+.champ-icone input {
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.7rem 2.5rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.champ-icone input::placeholder {
+  color: var(--texte-discret);
+}
+
+.champ-icone input:hover {
+  border-color: #b3bfd4;
+}
+
+.champ-icone input:focus {
+  border-color: var(--primaire);
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.champ-icone input[readonly] {
+  background: var(--fond);
+  color: var(--texte-secondaire);
+}
+
+/* Bouton « l'œil » intégré au champ mot de passe */
+.champ-mot-de-passe input {
+  padding-right: 3rem;
+}
+
+.bouton-oeil {
+  position: absolute;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texte-secondaire);
+  cursor: pointer;
+}
+
+.bouton-oeil:hover {
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+.bouton-oeil span {
+  display: grid;
+}
+
+.bouton-oeil .oeil-ferme,
+.bouton-oeil[aria-pressed='true'] .oeil-ouvert {
+  display: none;
+}
+
+.bouton-oeil[aria-pressed='true'] .oeil-ferme {
+  display: grid;
+}
+
+.bouton-oeil[aria-pressed='true'] {
+  color: var(--primaire);
+}
+
+/* Case à cocher « Accord du Product Owner » */
+.case-accord {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem !important;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--bordure-forte);
+  border-radius: 10px;
+  background: var(--fond);
+  cursor: pointer;
+}
+
+.case-accord input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primaire);
+}
+
+.case-accord-petite {
+  margin: 0 !important;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Formulaire de critères de recherche */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filtres .champ {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filtres label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+
+.filtres .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 7. Alertes --------------------------------------------------------------- */
+.alerte {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.alerte ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.alerte-succes {
+  border-color: #abefc6;
+  background: var(--succes-clair);
+  color: var(--succes);
+}
+
+.alerte-erreur {
+  border-color: #fecdca;
+  background: var(--danger-clair);
+  color: #b42318;
+}
+
+/* Bandeau rouge « ATTENTION : C'est votre dernier essai... » (Epic 6, TS5) */
+.alerte-danger {
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(217, 45, 32, 0.3);
+  animation: secousse 0.4s ease;
+}
+
+@keyframes secousse {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* 8. Cartes, pastilles et indicateurs -------------------------------------- */
+.carte {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.carte-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.carte-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.carte-titre .icone {
+  color: var(--primaire);
+}
+
+.carte > .carte-titre {
+  margin-bottom: 0.5rem;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.indicateur {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.9rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.indicateur-lien {
+  color: var(--texte);
+  text-decoration: none;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.indicateur-lien:hover {
+  box-shadow: var(--ombre-forte);
+  transform: translateY(-2px);
+}
+
+.indicateur-icone {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.indicateur-libelle {
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.indicateur strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Teintes réutilisées par les icônes (raccourcis, indicateurs) */
+.teinte-0 {
+  --teinte: var(--primaire);
+  --teinte-fond: var(--primaire-clair);
+}
+
+.teinte-1 {
+  --teinte: #0e9384;
+  --teinte-fond: var(--accent-clair);
+}
+
+.teinte-2 {
+  --teinte: var(--violet);
+  --teinte-fond: var(--violet-clair);
+}
+
+.teinte-3 {
+  --teinte: var(--orange);
+  --teinte-fond: var(--orange-clair);
+}
+
+.teinte-danger {
+  --teinte: var(--danger);
+  --teinte-fond: var(--danger-clair);
+}
+
+.indicateur-icone,
+.raccourci-icone {
+  background: var(--teinte-fond, var(--primaire-clair));
+  color: var(--teinte, var(--primaire));
+}
+
+/* État vide (aucun résultat, écran à venir) */
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.etat-vide h1 {
+  font-size: 1.5rem;
+}
+
+.etat-vide p {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+.etat-vide-compact {
+  padding: 1.5rem;
+}

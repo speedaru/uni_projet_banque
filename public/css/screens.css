@@ -1,0 +1,700 @@
+/* 10. Accueil des espaces -------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  padding: 2.25rem 2.5rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.35), transparent 45%),
+    linear-gradient(120deg, var(--navy-900), var(--primaire-fonce) 70%, var(--violet));
+  color: #fff;
+  box-shadow: var(--ombre-forte);
+}
+
+.hero-texte {
+  position: relative;
+  max-width: 560px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: 2rem;
+}
+
+.hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.02rem;
+}
+
+.hero-illustration {
+  width: 300px;
+  height: auto;
+}
+
+.raccourcis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.raccourci {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.35rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+  box-shadow: var(--ombre);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.raccourci:hover {
+  border-color: var(--teinte, var(--primaire));
+  box-shadow: var(--ombre-forte);
+  transform: translateY(-3px);
+}
+
+.raccourci-icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+}
+
+.raccourci strong {
+  font-size: 1.02rem;
+}
+
+.raccourci-description {
+  flex: 1;
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.raccourci-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  color: var(--teinte, var(--primaire));
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.raccourci:hover .raccourci-lien .icone {
+  transform: translateX(3px);
+}
+
+.raccourci-lien .icone {
+  transition: transform var(--transition);
+}
+
+/* 11. Écran de connexion --------------------------------------------------- */
+.page-connexion {
+  background: var(--surface);
+}
+
+.connexion {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+
+.connexion-visuel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  padding: 2.5rem 3rem;
+  background:
+    radial-gradient(circle at 15% 85%, rgba(20, 184, 166, 0.35), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(122, 90, 248, 0.45), transparent 45%),
+    linear-gradient(145deg, var(--navy-950), var(--navy-800) 55%, var(--primaire-fonce));
+  color: #fff;
+}
+
+.marque-claire {
+  font-size: 1.15rem;
+}
+
+.connexion-accroche h1 {
+  max-width: 520px;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.connexion-accroche p {
+  max-width: 460px;
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.05rem;
+}
+
+.connexion-illustration {
+  align-self: center;
+  width: min(100%, 480px);
+  height: auto;
+}
+
+.connexion-atouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.connexion-atouts li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.connexion-atouts .icone {
+  color: #5eead4;
+}
+
+.connexion-panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 100% 0%, var(--primaire-clair), transparent 40%), var(--surface);
+}
+
+.connexion-carte {
+  width: 100%;
+  max-width: 400px;
+}
+
+.connexion-carte h2 {
+  font-size: 1.9rem;
+}
+
+.connexion-carte > .texte-secondaire {
+  margin: 0.5rem 0 1.75rem;
+}
+
+.marque-mobile {
+  display: none;
+  margin-bottom: 2rem;
+  color: var(--texte);
+}
+
+.connexion-aide {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+  color: var(--texte-discret);
+  font-size: 0.83rem;
+}
+
+.connexion-pied {
+  margin: 3rem 0 0;
+  color: var(--texte-discret);
+  font-size: 0.8rem;
+}
+
+/* 12. Écrans spécifiques --------------------------------------------------- */
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.champ-etroit {
+  flex: 0 1 140px !important;
+}
+
+.liste {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.liste:focus {
+  border-color: var(--primaire);
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.aide-tableau {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  color: var(--texte-discret);
+  font-size: 0.85rem;
+}
+
+.tableau .centre {
+  text-align: center;
+}
+
+/* Remises : ligne principale cliquable (« petite main ») et détail dépliable */
+.ligne-remise {
+  cursor: pointer;
+}
+
+.ligne-remise.ligne-ouverte {
+  background: var(--primaire-clair) !important;
+}
+
+.colonne-bouton {
+  width: 48px;
+}
+
+.bouton-deplier {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primaire);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    background var(--transition);
+}
+
+.bouton-deplier:hover {
+  background: var(--primaire-clair);
+}
+
+.bouton-deplier[aria-expanded='true'] {
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+.tableau tbody tr.ligne-detail,
+.tableau tbody tr.ligne-detail:hover {
+  background: #f7f9fc;
+}
+
+.ligne-detail > td {
+  padding: 0 1rem 1rem 3.5rem;
+}
+
+.detail {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--primaire);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
+}
+
+.detail-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.detail-titre .icone {
+  color: var(--primaire);
+}
+
+.tableau-detail {
+  font-size: 0.86rem;
+}
+
+.tableau-detail th,
+.tableau-detail td {
+  padding: 0.55rem 0.8rem;
+}
+
+.numero-remise {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-weight: 600;
+}
+
+.numero-carte {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0.03em;
+}
+
+/* Sens de l'opération : + crédit, - débit */
+.sens {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.sens-credit {
+  background: var(--succes-clair);
+  color: var(--succes);
+}
+
+.sens-debit {
+  background: var(--danger-clair);
+  color: var(--danger);
+}
+
+/* Réseau de la carte */
+.reseau {
+  display: inline-block;
+  min-width: 32px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.reseau-cb {
+  background: #1b4f9c;
+}
+
+.reseau-vs {
+  background: #1a1f71;
+}
+
+.reseau-mc {
+  background: #eb5b1e;
+}
+
+.reseau-ae {
+  background: #2e77bb;
+}
+
+/* Export XLS / CSV / PDF (Epic 5) */
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+
+.export-formats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.export-formats legend {
+  float: left;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.5rem;
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.export-format {
+  position: relative;
+  cursor: pointer;
+}
+
+.export-format input {
+  position: absolute;
+  opacity: 0;
+}
+
+.export-format span {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte-secondaire);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.export-format input:checked + span {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: #fff;
+}
+
+.export-format input:focus-visible + span {
+  box-shadow: var(--focus);
+}
+
+.detail-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.detail-entete .detail-titre,
+.detail-entete .export {
+  margin: 0;
+}
+
+.detail-entete .export {
+  padding: 0.35rem 0.5rem;
+}
+
+/* Impayés : couleurs par tranche de montant de 100 € (Epic 3, US4) */
+.tranche-0 {
+  --tranche: #fdb022;
+  --tranche-fond: #fffaeb;
+}
+
+.tranche-1 {
+  --tranche: #f79009;
+  --tranche-fond: #fff4e5;
+}
+
+.tranche-2 {
+  --tranche: #ef6820;
+  --tranche-fond: #fef0e7;
+}
+
+.tranche-3 {
+  --tranche: #d92d20;
+  --tranche-fond: #fef3f2;
+}
+
+.tableau-impayes tbody tr {
+  background: var(--tranche-fond) !important;
+}
+
+.tableau-impayes tbody tr td:first-child {
+  box-shadow: inset 4px 0 0 var(--tranche);
+}
+
+.tableau-impayes tbody tr:hover {
+  filter: brightness(0.97);
+}
+
+.legende-tranches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.83rem;
+  list-style: none;
+}
+
+.legende-tranches li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pastille-tranche {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tranche);
+}
+
+.motif {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.motif-code {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--navy-900);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Part d'une entreprise dans le total des impayés */
+.barre-part {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  margin-right: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bordure);
+  vertical-align: middle;
+}
+
+.barre-part span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--orange), var(--danger));
+}
+
+/* Statistiques (Epic 4) */
+.choix-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.choix-groupe legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.barre-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.periode-affichee {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+.actions-impression {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.indicateurs-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.zone-graphique {
+  position: relative;
+  height: 340px;
+  margin-top: 1rem;
+}
+
+.grille-motifs {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.grille-motifs > * {
+  min-width: 0;
+}
+
+.zone-camembert {
+  height: 360px;
+}
+
+/* Libellés longs des motifs : retour à la ligne autorisé */
+#tableau-motifs .libelle {
+  min-width: 180px;
+  white-space: normal;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: var(--texte-secondaire);
+}
+.grille-admin {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Sans min-width: 0, un bloc de grille s'élargit à la taille de son tableau */
+.grille-admin > * {
+  min-width: 0;
+}
+
+.form-suppression {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.code-erreur {
+  margin: 0;
+  background: linear-gradient(135deg, var(--primaire), var(--violet));
+  background-clip: text;
+  color: transparent !important;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+}

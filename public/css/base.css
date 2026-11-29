@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Portail Web Monétique — feuille de style
+   Sommaire : 1. Variables · 2. Base · 3. En-tête et menu · 4. Mise en page
+   5. Boutons · 6. Formulaires · 7. Alertes · 8. Cartes et indicateurs
+   9. Tableaux · 10. Accueil · 11. Connexion · 12. Écrans · 13. Responsive
+   ========================================================================== */
+
+/* 1. Variables (couleurs, ombres, arrondis) ------------------------------- */
+:root {
+  --navy-950: #070f22;
+  --navy-900: #0b1b34;
+  --navy-800: #13284d;
+  --primaire: #2f5bea;
+  --primaire-fonce: #2146c7;
+  --primaire-clair: #eaf0ff;
+  --accent: #14b8a6;
+  --accent-clair: #e6faf7;
+  --violet: #7a5af8;
+  --violet-clair: #f1edff;
+  --orange: #f79009;
+  --orange-clair: #fff4e5;
+  --danger: #d92d20;
+  --danger-clair: #fef3f2;
+  --succes: #067647;
+  --succes-clair: #ecfdf3;
+
+  --fond: #f3f6fb;
+  --surface: #ffffff;
+  --bordure: #e3e8f1;
+  --bordure-forte: #cfd7e6;
+  --texte: #101828;
+  --texte-secondaire: #5d6b82;
+  --texte-discret: #8a96aa;
+
+  --rayon: 14px;
+  --rayon-petit: 9px;
+  --ombre: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+  --ombre-forte: 0 12px 32px rgba(16, 24, 40, 0.12);
+  --focus: 0 0 0 4px rgba(47, 91, 234, 0.18);
+  --transition: 160ms ease;
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family:
+    'Segoe UI Variable',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texte);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--primaire);
+}
+
+img {
+  max-width: 100%;
+}
+
+.icone {
+  flex-shrink: 0;
+}
+
+.texte-secondaire {
+  color: var(--texte-secondaire);
+}
+
+.texte-negatif {
+  color: var(--danger);
+}

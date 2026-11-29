@@ -1,0 +1,136 @@
+/* 13. Responsive ----------------------------------------------------------- */
+@media (max-width: 1100px) {
+  /* Menu en icônes seules : le libellé reste lisible par les lecteurs d'écran */
+  .nav-principale span,
+  .deconnexion span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .utilisateur-infos {
+    display: none;
+  }
+
+  .entete-contenu {
+    gap: 1rem;
+  }
+
+  .grille-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .connexion {
+    grid-template-columns: 1fr;
+  }
+
+  .connexion-visuel {
+    display: none;
+  }
+
+  .marque-mobile {
+    display: inline-flex;
+  }
+
+  .hero-illustration {
+    display: none;
+  }
+
+  .indicateurs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .entete-contenu {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .marque span {
+    display: none;
+  }
+
+  .nav-principale {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .contenu {
+    padding: 1.25rem 1rem;
+  }
+
+  .hero {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .filtres .actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .filtres .actions .bouton {
+    flex: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .indicateurs-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grille-motifs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .indicateurs-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Impression (graphiques statistiques, Epic 4 US4) : uniquement le contenu utile */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .entete,
+  .pied,
+  .filtres,
+  .actions-impression,
+  .export {
+    display: none !important;
+  }
+
+  .contenu {
+    max-width: none;
+    padding: 0;
+  }
+
+  .carte,
+  .indicateur {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
