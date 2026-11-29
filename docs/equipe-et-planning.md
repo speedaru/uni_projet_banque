@@ -4,17 +4,17 @@ Ce document complète [`scope-and-stack.fr.md`](scope-and-stack.fr.md) (quoi con
 
 ## 1. Répartition des rôles
 
-Le sujet impose 5 personnes maximum, avec ces rôles (jeu de rôles — **tout le monde développe et teste, quel que soit son rôle**) :
+Le sujet impose 5 personnes maximum, avec ces rôles (jeu de rôles — **tout le monde développe et teste, quel que soit son rôle**). Rôles confirmés lors du point de lancement du 12/09 :
 
-| Rôle                        | Membre                     | Compte GitHub             |
-| --------------------------- | -------------------------- | ------------------------- |
-| Technical Leader            | **Iegor**                  | _(propriétaire du dépôt)_ |
-| Scrum Master                | _[Prénom Nom — à choisir]_ | _[à compléter]_           |
-| Développeur·se / testeur·se | _[Prénom Nom — à choisir]_ | _[à compléter]_           |
-| Développeur·se / testeur·se | _[Prénom Nom — à choisir]_ | _[à compléter]_           |
-| Développeur·se / testeur·se | _[Prénom Nom — à choisir]_ | _[à compléter]_           |
+| Rôle                        | Membre            | Identité Git                           |
+| --------------------------- | ----------------- | -------------------------------------- |
+| Technical Leader            | **Iegor**         | `speedaru` — esn4fre@gmail.com         |
+| Scrum Master                | **Nassim**        | nassim.monetique@gmail.com             |
+| Développeur·se / testeur·se | **Mohamed**       | mohamed.monetique@gmail.com            |
+| Développeur·se / testeur·se | **Kyaz**          | kyaz.monetique@gmail.com               |
+| Développeur·se / testeur·se | **Nasser CHEIKH** | `floxi9314` — cheikhnasser93@gmail.com |
 
-**Les 4 autres membres choisissent leur rôle** parmi Scrum Master et Développeur·se/testeur·se (3 postes) lors du premier point d'équipe. En cas d'égalité ou d'hésitation, privilégier la répartition suivante :
+Chacun configure son identité Git une fois pour toutes (`git config user.name "Prénom Nom"` et `git config user.email "…"`) : l'historique des commits est la principale preuve de « qui a fait quoi » pour la soutenance.
 
 - **Scrum Master** : à l'aise pour organiser, communiquer avec le Product Owner (M. TRAN), suivre l'avancement.
 - **Développeur·se/testeur·se** (x3) : tout le reste de l'équipe — pas de prérequis particulier, la stack (Node/Express/TypeScript) est nouvelle pour tout le monde de toute façon (voir `scope-and-stack.fr.md` §5).
@@ -24,7 +24,7 @@ Le sujet impose 5 personnes maximum, avec ces rôles (jeu de rôles — **tout l
 ### Technical Leader
 
 - Décisions d'architecture technique (déjà posées dans `scope-and-stack.fr.md`, à affiner si besoin en cours de route) et cohérence du code entre les epics.
-- Met en place et maintient l'infrastructure du projet : dépôt Git, CI, hooks, environnements (voir `CLAUDE.md`).
+- Met en place et maintient l'infrastructure du projet : dépôt Git, CI, hooks, environnements.
 - Conçoit le schéma de données (MCD/MPD, `prisma/schema.prisma`) au fil des epics, avec les développeurs.
 - Relit les Pull Requests pour la cohérence technique, débloque l'équipe sur les points durs.
 - Développe des fonctionnalités comme les autres membres.
@@ -40,7 +40,7 @@ Le sujet impose 5 personnes maximum, avec ces rôles (jeu de rôles — **tout l
 ### Développeur·se / testeur·se (x3)
 
 - Implémente les fonctionnalités des epics qui lui sont assignées (voir §3).
-- Écrit les tests automatisés (Jest/Supertest) associés à son code — requis pour merger une PR (voir `CLAUDE.md`).
+- Écrit les tests automatisés (Jest/Supertest) associés à son code — requis pour merger une PR.
 - Rédige les scénarios de test manuels de ses fonctionnalités pour le cahier de tests (livrable 2).
 - Relit les PR des autres membres de l'équipe.
 - Documente ce qu'il/elle a développé pour la partie « description technique détaillée » du dossier de conception.
@@ -51,9 +51,9 @@ Le projet démarre le **02/09/2026** et se termine à la soutenance le **30/11/2
 
 ### Phase 0 — Cadrage (02/09 → 14/09, 2 semaines)
 
-Déjà largement engagée : sujet analysé, périmètre et stack définis (`scope-and-stack.fr.md`), squelette du projet créé (dépôt, CI, hooks, structure de fichiers). Reste à faire :
+Déjà largement engagée : sujet analysé, périmètre et stack définis (`scope-and-stack.fr.md`), squelette du projet créé (dépôt, CI, hooks, structure de fichiers), rôles répartis (§1). Reste à faire :
 
-- Toute l'équipe : choix des rôles (§1), prise en main de l'environnement (voir `README.md` — prérequis, installation).
+- Toute l'équipe : prise en main de l'environnement (voir `README.md` — prérequis, installation).
 - Scrum Master : mise en place du tableau de backlog (GitHub Projects, Trello, ou équivalent) à partir du backlog produit fourni.
 - Technical Leader : revue de l'environnement de chacun (accès au dépôt, hooks Git fonctionnels).
 
@@ -121,7 +121,7 @@ Epic 4 (stretch, uniquement si le planning le permet — voir `scope-and-stack.f
 | Cahier de tests                               | Chaque développeur·se rédige les scénarios de ses fonctionnalités, Scrum Master compile            |
 | PowerPoint (organisation, déroulement, bilan) | Scrum Master (pilotage), toute l'équipe contribue                                                  |
 | Manuel utilisateur (vidéo)                    | À définir en Phase 5, tourne entre les membres                                                     |
-| Code source commenté                          | Toute l'équipe (voir conventions de commentaires dans `CLAUDE.md`)                                 |
+| Code source commenté                          | Toute l'équipe (voir les conventions de commentaires dans le README)                               |
 
 ## 5. Rituels Agile
 
@@ -133,6 +133,5 @@ Epic 4 (stretch, uniquement si le planning le permet — voir `scope-and-stack.f
 
 ## 6. Prochaines étapes
 
-1. Chaque membre confirme son rôle (§1) lors du premier point d'équipe.
-2. Le Scrum Master crée le tableau de backlog et y transpose les user stories du `Backlog du produit.pdf`.
-3. L'équipe démarre la Phase 1 (§3) : chacun installe son environnement (`README.md`) et prend son ticket.
+1. Le Scrum Master crée le tableau de backlog et y transpose les user stories du `Backlog du produit.pdf`.
+2. L'équipe démarre la Phase 1 (§3) : chacun installe son environnement (`README.md`) et prend son ticket.

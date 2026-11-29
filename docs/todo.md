@@ -1,13 +1,14 @@
-# TODO — suites de la revue de code du 28/09/2026
+# TODO — suites de la revue de code du 26/11/2026
 
-Liste des points de la [revue de code](reports/revue-de-code-2026-09-28.md) qui **n'ont pas été
+Liste des points de la [revue de code](reports/revue-de-code-2026-11-26.md) qui **n'ont pas été
 corrigés immédiatement**, parce qu'ils demandent une décision d'équipe, un accès au serveur, ou un
 vrai travail de développement qui mérite sa propre branche et sa propre relecture.
 
 Chaque tâche indique : la référence dans la revue, pourquoi elle est reportée, ce qu'il faut faire,
 et qui est le mieux placé pour la prendre. **Une tâche = une branche = une PR.**
 
-> Ce qui a déjà été corrigé le 28/09 est listé en fin de document (§5), pour ne pas le refaire.
+> Ce qui a déjà été corrigé dans la foulée de la revue (28/11) est listé en fin de document (§5),
+> pour ne pas le refaire.
 
 ## 1. Bloquant avant la mise en production
 
@@ -38,18 +39,18 @@ d'infrastructure. C'est le livrable n°1 du sujet et le seul qui ne se rattrape 
 - [ ] Décider qui crée le compte Admin et le compte Product Owner en production, et comment
       (script dédié ? `prisma studio` ? insertion manuelle ?)
 - [ ] Définir les mots de passe réels (le seed de démo est désormais **bloqué** si `NODE_ENV=production`)
-- [ ] Créer les comptes clients de démonstration à présenter au Product Owner le 30/11
+- [ ] Créer les comptes clients de démonstration à présenter au Product Owner
 
 **Pour qui** : Technical Leader + Scrum Master. **Estimation** : 1 h.
 
 ## 2. Développement à planifier
 
-### 2.1 Gestion du multi-devises — _revue §6.3_ — **décision prise le 28/09**
+### 2.1 Gestion du multi-devises — _revue §6.3_ — **décision prise le 26/11**
 
 **Décision** : on gère réellement plusieurs devises (et non « mono-devise EUR assumée »).
 
 **Pourquoi reporté** : ce n'est pas une correction, c'est une **fonctionnalité transverse** qui
-touche 4 écrans, les 5 rapports exportés, les graphiques et les tests associés. Fait à la va-vite,
+touche 4 écrans, les 5 rapports exportés, les graphiques et les tests associés. Faite à la va-vite,
 elle produirait des totaux faux d'une autre manière. Elle mérite une branche et une relecture.
 
 Problème actuel : `prismaTreasuryRepository` groupe déjà par devise (donc une entreprise
@@ -89,8 +90,8 @@ que les 3 requêtes les plus complexes sont des `$queryRaw` écrites à la main.
 
 ### 2.3 Découper `public/css/style.css` — _revue §6.6_
 
-**Pourquoi reporté** : volontairement gardé comme **tâche d'intégration** pour un nouveau membre —
-c'est mécanique, sans risque fonctionnel, et ça oblige à lire toutes les vues. À faire **avant** que
+**Pourquoi reporté** : volontairement gardé comme **tâche d'intégration** — c'est
+mécanique, sans risque fonctionnel, et ça oblige à lire toutes les vues. À faire avant que
 plusieurs personnes modifient le CSS en parallèle, sinon les conflits Git sont garantis.
 
 - [ ] Découper les 1 675 lignes en fichiers thématiques (base / composants / écrans / impression / responsive)
@@ -99,7 +100,7 @@ plusieurs personnes modifient le CSS en parallèle, sinon les conflits Git sont 
 
 **Pour qui** : Développeur·se n°2 (première PR). **Estimation** : ~1 jour.
 
-### 2.4 Documenter la protection CSRF — _revue §6.7_ — **décision prise le 28/09**
+### 2.4 Documenter la protection CSRF — _revue §6.7_ — **décision prise le 26/11**
 
 **Décision** : pas de jetons anti-CSRF, on documente la protection existante.
 
@@ -115,41 +116,19 @@ dans `src/app.ts`, il reste à l'expliquer dans le livrable.
 
 ## 3. Organisation de l'équipe
 
-### 3.1 Identités Git — _revue §6.15_
+### 3.1 Tableau de backlog GitHub Projects — _revue §8 (Scrum Master)_
 
-L'historique contient **4 identités Git pour 2 personnes**, et 3 membres n'y apparaissent pas.
-C'est la principale preuve de « qui a fait quoi » à la soutenance.
+- [ ] Créer le tableau et y transposer les US du backlog produit avec le **statut réel**
+      (épics en « Done », livrables en « To do ») : c'est une pièce du dossier de conception
+- [ ] Y ranger les tâches de ce document, assignées nominativement
 
-- [ ] Chacun configure, dans le dépôt : `git config user.name "Prénom Nom"` et
-      `git config user.email "<email du compte GitHub>"`
-- [ ] Vérifier avec `git log --format='%an <%ae>' -5` avant de pousser
-- [ ] Ajouter la consigne à la section « Workflow de contribution » du README
+### 3.2 Mettre le planning à jour
 
-### 3.2 Fusionner la branche `maj-role-floxi9314` — _revue §6.16_
+`equipe-et-planning.md` §3 et `planning-gantt.md` doivent refléter le plan des livrables
+proposé au §7 de la revue de code (déploiement et livrables dans la marge jusqu'au 15/12).
 
-1 commit utile (rôle de Nasser CHEIKH dans `equipe-et-planning.md`), 17 commits de retard sur `main`.
-Aucun risque d'écrasement : une PR normale la fusionne proprement.
-
-- [ ] Ouvrir la PR, la faire relire, merger, puis supprimer la branche
-
-### 3.3 Attribuer les 3 rôles restants
-
-- [ ] Scrum Master + 2 développeur·se·s : compléter le tableau de `equipe-et-planning.md` §1
-- [ ] Donner à chacun une tâche nominative de cette liste **cette semaine**
-
-### 3.4 Mettre le planning à jour
-
-`equipe-et-planning.md` §3 et `planning-gantt.md` sont faux depuis le 23/09 (≈ 8 semaines d'avance).
-
-- [ ] Reporter la replanification proposée au §7 de la revue de code
+- [ ] Reporter le plan du §7 de la revue
 - [ ] Mettre à jour le diagramme de Gantt en conséquence
-
-### 3.5 Trancher : garder `.claude/skills/` dans le dépôt ? — _revue §6.14_
-
-72 fichiers versionnés (plus que les 45 fichiers de `src/`), installés automatiquement par Prisma.
-Utiles à ceux qui utilisent un assistant de code, inutiles aux autres.
-
-- [ ] Décider en équipe : garder, ou retirer du suivi Git (`git rm -r --cached .claude/skills`)
 
 ## 4. Livrables du sujet (aucun commencé)
 
@@ -163,7 +142,7 @@ Utiles à ceux qui utilisent un assistant de code, inutiles aux autres.
 - [ ] **Manuel utilisateur en vidéo** : écrire le script maintenant, tourner une fois le site déployé
 - [ ] **Code source commenté** : déjà fait en continu ✅
 
-## 5. Déjà corrigé le 28/09 (ne pas refaire)
+## 5. Déjà corrigé dans la foulée de la revue (28/11, ne pas refaire)
 
 | Point de la revue                         | Correction apportée                                                                                                                                     |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -179,8 +158,7 @@ Utiles à ceux qui utilisent un assistant de code, inutiles aux autres.
 | §6.11 Version de Node                     | README aligné sur Node 24 + `engines` dans `package.json` + tableau de dépannage                                                                        |
 | §6.12 Fins de ligne Windows               | `.gitattributes` (`eol=lf`) + `endOfLine: "auto"` dans `.prettierrc.json`                                                                               |
 | §6.13 Piège du premier clone              | Section « En cas de problème » du README (`npx prisma generate`)                                                                                        |
-| §6.14 Bruit de dépôt                      | `docs/claude_session.txt` ignoré, `.claude/skills/` exclu de Prettier                                                                                   |
 
 ---
 
-_Créé le 28/09/2026 à la suite de la revue de code. À tenir à jour au fil des sprints._
+_Créé le 26/11/2026 à la suite de la revue de code. À tenir à jour au fil des sprints._

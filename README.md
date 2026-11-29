@@ -149,7 +149,7 @@ Détail complet de l'architecture dans [`docs/scope-and-stack.fr.md`](docs/scope
 
 ## Workflow de contribution
 
-Conventions complètes dans [`CLAUDE.md`](CLAUDE.md). Résumé pour bien démarrer :
+Résumé des conventions pour bien démarrer :
 
 ### Branches et Pull Requests
 
@@ -181,15 +181,23 @@ Pas de format imposé (pas de préfixe Epic/US obligatoire) — un message clair
 ## Documentation
 
 - [`docs/scope-and-stack.fr.md`](docs/scope-and-stack.fr.md) — périmètre fonctionnel, stack technique, modèle de données, stratégie de tests, déploiement (version française)
-- [`docs/scope-and-stack.md`](docs/scope-and-stack.md) — même contenu, version anglaise (référence pour `CLAUDE.md`)
+- [`docs/scope-and-stack.md`](docs/scope-and-stack.md) — même contenu, version anglaise
 - [`docs/equipe-et-planning.md`](docs/equipe-et-planning.md) — rôles de l'équipe, responsabilités, phases du projet et planning
-- [`docs/planning-gantt.md`](docs/planning-gantt.md) — macro-planning du projet sous forme de diagramme de Gantt
+- [`docs/planning-gantt.md`](docs/planning-gantt.md) — macro-planning (prévu et réalisé) sous forme de diagramme de Gantt, avec une version image `planning-gantt.png`
+- [`docs/cahier-de-tests.md`](docs/cahier-de-tests.md) — cahier de tests (scénarios, cas, exécutions, anomalies), preuves dans `docs/preuves-tests/`
 - [`docs/reports/`](docs/reports/) — revues de code et points d'avancement datés
 - [`docs/todo.md`](docs/todo.md) — tâches en attente issues de la dernière revue (qui fait quoi ensuite)
 - [`docs/`](docs/) — documents fournis par le Product Owner (sujet, spécifications fonctionnelles, backlog produit)
-- [`CLAUDE.md`](CLAUDE.md) — conventions de développement (nommage, style de code, workflow Git)
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — pipeline d'intégration continue
 
 ## Équipe
 
 Équipe de 5 : 1 Scrum Master, 1 Technical Leader, 3 Développeurs/testeurs. Tout le monde participe au développement, aux tests et à la rédaction des livrables. Détail des rôles, des responsabilités et du planning par phase dans [`docs/equipe-et-planning.md`](docs/equipe-et-planning.md).
+
+| Rôle                        | Membre        |
+| --------------------------- | ------------- |
+| Technical Leader            | Iegor         |
+| Scrum Master                | Nassim        |
+| Développeur·se / testeur·se | Mohamed       |
+| Développeur·se / testeur·se | Kyaz          |
+| Développeur·se / testeur·se | Nasser CHEIKH |

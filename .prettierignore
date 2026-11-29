@@ -6,6 +6,3 @@ src/generated/
 
 # Prettier n'a pas de parseur pour l'EJS
 *.ejs
-
-# Documentation d'outillage installée automatiquement (non écrite par l'équipe)
-.claude/skills/

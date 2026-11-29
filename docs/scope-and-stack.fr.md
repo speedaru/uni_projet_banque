@@ -1,6 +1,6 @@
 # Périmètre & Stack technique — Portail Web Monétique
 
-_Traduction de `scope-and-stack.md`. En cas de divergence, la version anglaise fait foi (référencée depuis `CLAUDE.md`)._
+_Traduction de `scope-and-stack.md`. En cas de divergence, la version anglaise fait foi._
 
 ## 1. Contexte du projet
 
