@@ -5,7 +5,9 @@ import { authenticate, shouldShowLastAttemptWarning } from '../src/services/auth
 import type { UserRecord } from '../src/services/userRepository';
 import { createTestApp } from './helpers/testApp';
 
-describe('authService', () => {
+// Tests écrits pendant l'Epic 6. Le service est testé seul, l'écran via Supertest.
+
+describe('authenticate', () => {
   const user: UserRecord = {
     id: 1,
     login: 'client',
@@ -15,35 +17,35 @@ describe('authService', () => {
   };
   const findUser = { findByLogin: async (login: string) => (login === user.login ? user : null) };
 
-  it('renvoie l’utilisateur (sans le hash) si le mot de passe est correct', async () => {
+  test('bon mot de passe : on renvoie l utilisateur sans le hash', async () => {
     const result = await authenticate('client', 'secret', findUser);
 
     expect(result).toEqual({ login: 'client', role: 'client', siren: '123456789' });
   });
 
-  it('refuse un mauvais mot de passe', async () => {
+  test('mauvais mot de passe', async () => {
     expect(await authenticate('client', 'mauvais', findUser)).toBeNull();
   });
 
-  it('refuse un identifiant inconnu', async () => {
+  test('identifiant qui n existe pas', async () => {
     expect(await authenticate('inconnu', 'secret', findUser)).toBeNull();
   });
 
-  it('refuse des champs vides', async () => {
+  test('champs vides', async () => {
     expect(await authenticate('', '', findUser)).toBeNull();
   });
 
-  it('affiche l’avertissement à partir de 2 échecs', () => {
+  test('le bandeau dernier essai sort à partir du 2e échec', () => {
     expect(shouldShowLastAttemptWarning(1)).toBe(false);
     expect(shouldShowLastAttemptWarning(2)).toBe(true);
     expect(shouldShowLastAttemptWarning(3)).toBe(true);
   });
 });
 
-describe('Écran de connexion', () => {
+describe('page de connexion', () => {
   const { app } = createTestApp();
 
-  it('affiche le formulaire avec le bouton « œil »', async () => {
+  test('le formulaire a le champ login, le mot de passe et le bouton oeil', async () => {
     const response = await request(app).get('/connexion');
 
     expect(response.status).toBe(200);
@@ -54,7 +56,7 @@ describe('Écran de connexion', () => {
     expect(response.text).not.toContain('nav-principale');
   });
 
-  it('affiche une erreur sans le bandeau après 1 échec', async () => {
+  test('1er échec : message d erreur mais pas de bandeau', async () => {
     const response = await request(app)
       .post('/connexion')
       .type('form')
@@ -65,7 +67,7 @@ describe('Écran de connexion', () => {
     expect(response.text).not.toContain('dernier essai');
   });
 
-  it('affiche « ATTENTION : C’est votre dernier essai... » après 2 échecs', async () => {
+  test('2e échec : bandeau ATTENTION dernier essai', async () => {
     const agent = request.agent(app);
 
     await agent.post('/connexion').type('form').send({ login: 'inconnu2', password: 'mauvais' });
@@ -77,7 +79,7 @@ describe('Écran de connexion', () => {
     expect(response.text).toContain("ATTENTION : C'est votre dernier essai...");
   });
 
-  it('bloque l’identifiant après le 3e échec, même avec le bon mot de passe', async () => {
+  test('3e échec : identifiant bloqué même avec le bon mot de passe', async () => {
     const { app: freshApp } = createTestApp();
     const attempt = (password: string) =>
       request(freshApp).post('/connexion').type('form').send({ login: 'client', password });
@@ -89,7 +91,7 @@ describe('Écran de connexion', () => {
 
     expect(blocked.status).toBe(429);
     expect(blocked.text).toContain('cet identifiant est bloqué');
-    // Les autres identifiants ne sont pas concernés
+    // le blocage ne doit pas toucher les autres comptes
     const other = await request(freshApp)
       .post('/connexion')
       .type('form')
@@ -97,22 +99,22 @@ describe('Écran de connexion', () => {
     expect(other.headers.location).toBe('/po');
   });
 
-  it.each([
+  test.each([
     ['admin', 'admin123', '/admin'],
     ['po', 'po123', '/po'],
     ['client', 'client123', '/client'],
-  ])('connecte %s et redirige vers son espace', async (login, password, home) => {
+  ])('connexion %s -> %s', async (login, password, home) => {
     const response = await request(app).post('/connexion').type('form').send({ login, password });
 
     expect(response.status).toBe(302);
     expect(response.headers.location).toBe(home);
   });
 
-  it('garde l’utilisateur connecté puis le déconnecte', async () => {
+  test('session conservée puis déconnexion', async () => {
     const agent = request.agent(app);
     await agent.post('/connexion').type('form').send({ login: 'po', password: 'po123' });
 
-    // Connecté : la page de connexion renvoie vers son espace, qui affiche le bouton de déconnexion
+    // une fois connecté, /connexion renvoie vers son espace, et /po affiche Déconnexion
     expect((await agent.get('/connexion')).headers.location).toBe('/po');
     expect((await agent.get('/po')).text).toContain('Déconnexion');
 
