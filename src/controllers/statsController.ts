@@ -95,7 +95,7 @@ export function createStatsController(stats: StatsRepository, renderPdf: PdfRend
       });
     },
 
-    // Données JSON du graphique (seul point d'entrée JSON de l'application, voir CLAUDE.md)
+    // Données JSON du graphique (seul point d'entrée JSON de l'application, voir scope-and-stack.fr.md §6)
     async data(req: Request, res: Response) {
       const { criteria, data } = await load(req);
       if (criteria.errors.length > 0) {
