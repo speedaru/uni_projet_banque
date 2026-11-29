@@ -9,6 +9,22 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: 'postgresql://ci:ci@localhost:5432/ci?schema=public'
     steps:
       - uses: actions/checkout@v4
 
@@ -37,3 +53,11 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - name: Migrations base de test
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: 'postgresql://ci:ci@localhost:5432/ci?schema=public'
+
+      - name: Tests d'intégration
+        run: npm run test:integration
