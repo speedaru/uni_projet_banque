@@ -30,3 +30,18 @@ export function readIsoDate(value: unknown, label: string, errors: string[]): st
   }
   return date;
 }
+
+// Devises gérées par l'application (voir le seed). Absente = toutes les devises.
+export const DEVISES = ['EUR', 'USD', 'GBP'];
+
+export function readDevise(value: unknown, errors: string[]): string | undefined {
+  const devise = text(value).toUpperCase();
+  if (!devise) {
+    return undefined;
+  }
+  if (!DEVISES.includes(devise)) {
+    errors.push('La devise est inconnue.');
+    return undefined;
+  }
+  return devise;
+}

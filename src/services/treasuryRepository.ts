@@ -5,6 +5,8 @@ export interface TreasuryFilters {
   raisonSociale?: string;
   // Date de valeur au format AAAA-MM-JJ ; absente = solde global toutes dates confondues
   dateValeur?: string;
+  devise?: string;
+  // Code devise ISO A� 3 lettres (EUR / USD / GBP) ; absent = toutes
 }
 
 // Une ligne du tableau : le cumul des remises d'une entreprise

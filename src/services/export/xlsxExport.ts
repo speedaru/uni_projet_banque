@@ -52,7 +52,9 @@ export async function toXlsx(report: Report): Promise<Buffer> {
 
   report.rows.forEach((row) => addRow(row));
   if (report.totals) {
-    addRow(report.totals, true);
+    for (const totals of report.totals) {
+      addRow(totals, true);
+    }
   }
 
   // Largeur des colonnes adaptée au contenu

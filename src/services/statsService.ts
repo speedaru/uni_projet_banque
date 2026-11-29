@@ -1,4 +1,4 @@
-import { Query, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
 import type { Granularity, MotifSlice, StatsFilters, StatsPoint } from './statsRepository';
 
 // Période du graphique (spécifications, fonction 2.4) : plage de dates, 4 ou 12 mois glissants
@@ -57,6 +57,10 @@ export function parseStatsCriteria(query: Query, today = new Date()): StatsCrite
   const raisonSociale = text(query.raisonSociale);
   if (raisonSociale) {
     filters.raisonSociale = raisonSociale;
+  }
+  const devise = readDevise(query.devise, errors);
+  if (devise) {
+    filters.devise = devise;
   }
 
   return { filters, period, chartType, errors };

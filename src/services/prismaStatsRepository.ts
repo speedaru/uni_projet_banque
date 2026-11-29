@@ -3,7 +3,7 @@ import { prisma } from '../lib/prisma';
 import type { StatsFilters, StatsRepository } from './statsRepository';
 
 // Conditions SQL communes (alias : e = Entreprise, r = Remise)
-function conditions({ siren, raisonSociale, dateDebut, dateFin }: StatsFilters) {
+function conditions({ siren, raisonSociale, dateDebut, dateFin, devise }: StatsFilters) {
   const list = [
     Prisma.sql`r."dateTraitement" >= ${dateDebut}::date`,
     Prisma.sql`r."dateTraitement" <= ${dateFin}::date`,
@@ -13,6 +13,9 @@ function conditions({ siren, raisonSociale, dateDebut, dateFin }: StatsFilters) 
   }
   if (raisonSociale) {
     list.push(Prisma.sql`e."raisonSociale" ILIKE ${`%${raisonSociale}%`}`);
+  }
+  if (devise) {
+    list.push(Prisma.sql`r.devise = ${devise}`);
   }
   return Prisma.join(list, ' AND ');
 }

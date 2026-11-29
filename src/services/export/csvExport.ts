@@ -33,7 +33,9 @@ export function toCsv(report: Report): Buffer {
     ...report.rows.map((row) => line(row, report.columns)),
   ];
   if (report.totals) {
-    lines.push(line(report.totals, report.columns));
+    for (const totals of report.totals) {
+      lines.push(line(totals, report.columns));
+    }
   }
   return Buffer.from(`${BOM}${lines.join('\r\n')}\r\n`, 'utf8');
 }

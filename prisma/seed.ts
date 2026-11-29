@@ -116,6 +116,8 @@ async function seedBusinessData() {
         continue;
       }
 
+      // Quelques remises en devise etrangere pour que le multi-devises soit visible a l ecran
+      const devise = random() < 0.12 ? pick(['USD', 'GBP']) : 'EUR';
       const transactions = Array.from({ length: randomInt(3, 15) }, () => {
         const isUnpaid = random() < entreprise.unpaidRate;
         const amount = randomInt(500, 40000) / 100;
@@ -128,6 +130,7 @@ async function seedBusinessData() {
           numeroCarte: maskedCardNumber(),
           reseau: pick(reseaux),
           numeroAutorisation: String(authorizationCounter++),
+          devise,
           montant: isUnpaid ? -amount : amount,
           impaye: isUnpaid
             ? {
@@ -145,6 +148,7 @@ async function seedBusinessData() {
           numero: `R${String(remiseCounter++).padStart(6, '0')}`,
           siren: entreprise.siren,
           dateTraitement: day,
+          devise,
           transactions: { create: transactions },
         },
       });

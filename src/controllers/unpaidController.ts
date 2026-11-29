@@ -19,6 +19,7 @@ import {
   parseUnpaidFilters,
   parseUnpaidSort,
 } from '../services/unpaidService';
+import { DEVISES } from '../services/searchCriteria';
 import { criteriaParams } from './criteriaParams';
 
 // Écran « Recherche des impayés » (Epic 3) et son export (Epic 5), communs au PO et au Client
@@ -79,6 +80,7 @@ export function createUnpaidController(unpaid: UnpaidRepository, renderPdf: PdfR
         summary,
         pagination,
         pageSizes: PAGE_SIZES,
+        devises: DEVISES,
         totalPages: pageCount(result.total, pagination.pageSize),
         pageUrl: (page: number) => url({ page }),
         // Clic sur l'en-tête « Montant » : bascule croissant / décroissant (US2)

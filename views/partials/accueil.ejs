@@ -14,7 +14,7 @@
   <a class="indicateur indicateur-lien" href="<%= navigation[0].href %>/tresorerie">
     <span class="indicateur-icone teinte-0"><%- icon('wallet', 22) %></span>
     <span class="indicateur-libelle">Solde global</span>
-    <strong class="<%= kpis.balance < 0 ? 'texte-negatif' : '' %>"><%= formatAmount(kpis.balance) %> €</strong>
+    <strong class="<%= kpis.balances.some((balance) => balance.totalAmount < 0) ? 'texte-negatif' : '' %>"><%= kpis.balances.map((balance) => `${formatAmount(balance.totalAmount)} ${balance.devise}`).join(' / ') %></strong>
   </a>
   <a class="indicateur indicateur-lien" href="<%= navigation[0].href %>/impayes">
     <span class="indicateur-icone teinte-danger"><%- icon('alert', 22) %></span>

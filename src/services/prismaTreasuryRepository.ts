@@ -3,7 +3,7 @@ import { prisma } from '../lib/prisma';
 import type { TreasuryRepository } from './treasuryRepository';
 
 export const prismaTreasuryRepository: TreasuryRepository = {
-  async findAnnouncements({ siren, raisonSociale, dateValeur }) {
+  async findAnnouncements({ siren, raisonSociale, dateValeur, devise }) {
     const conditions = [Prisma.sql`TRUE`];
     if (siren) {
       conditions.push(Prisma.sql`e.siren = ${siren}`);
@@ -13,6 +13,9 @@ export const prismaTreasuryRepository: TreasuryRepository = {
     }
     if (dateValeur) {
       conditions.push(Prisma.sql`r."dateTraitement" = ${dateValeur}::date`);
+    }
+    if (devise) {
+      conditions.push(Prisma.sql`r.devise = ${devise}`);
     }
 
     // Cumul par entreprise des transactions de ses remises (impayés inclus, montants négatifs)

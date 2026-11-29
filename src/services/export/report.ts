@@ -23,8 +23,8 @@ export interface Report {
   extractedAt: string;
   columns: ReportColumn[];
   rows: Cell[][];
-  // Ligne de total optionnelle (cellules vides = chaîne vide)
-  totals?: Cell[];
+  // Lignes de total optionnelles (une par devise le cas échéant ; cellules vides = chaîne vide)
+  totals?: Cell[][];
 }
 
 export function parseExportFormat(value: unknown): ExportFormat | undefined {

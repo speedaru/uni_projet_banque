@@ -1,5 +1,5 @@
 import type { Pagination, RemiseFilters } from './remiseRepository';
-import { Query, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
 import { withoutEmpty } from './treasuryService';
 
 // Choix proposés pour le nombre de lignes par page (Epic 2, US1)
@@ -17,6 +17,7 @@ export function parseRemiseFilters(query: Query): { filters: RemiseFilters; erro
     dateDebut: readIsoDate(query.dateDebut, 'La date de début', errors),
     dateFin: readIsoDate(query.dateFin, 'La date de fin', errors),
     numero: text(query.numero) || undefined,
+    devise: readDevise(query.devise, errors),
   };
 
   if (filters.dateDebut && filters.dateFin && filters.dateDebut > filters.dateFin) {

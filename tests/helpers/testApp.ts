@@ -74,6 +74,7 @@ export const testRemises = [
     siren: '123456789',
     raisonSociale: 'Boutique Démo',
     date: '2026-06-02',
+    devise: 'EUR',
     amounts: [100, 50.5],
   },
   {
@@ -81,6 +82,7 @@ export const testRemises = [
     siren: '123456789',
     raisonSociale: 'Boutique Démo',
     date: '2026-06-03',
+    devise: 'EUR',
     amounts: [20],
   },
   {
@@ -88,6 +90,7 @@ export const testRemises = [
     siren: '552100554',
     raisonSociale: 'Garage Leroy',
     date: '2026-06-02',
+    devise: 'EUR',
     amounts: [30, -250],
   },
   {
@@ -95,6 +98,7 @@ export const testRemises = [
     siren: '456278556',
     raisonSociale: 'Dupont SARL',
     date: '2026-06-03',
+    devise: 'USD',
     amounts: [900, 45],
   },
 ];
@@ -102,7 +106,7 @@ export const testRemises = [
 // Implémentation mémoire de RemiseRepository, même ordre que la requête SQL (date desc)
 export function createMemoryRemiseRepository(): RemiseRepository {
   return {
-    async search({ siren, raisonSociale, dateDebut, dateFin, numero }, { page, pageSize }) {
+    async search({ siren, raisonSociale, dateDebut, dateFin, numero, devise }, { page, pageSize }) {
       const matching = testRemises
         .filter(
           (remise) =>
@@ -111,6 +115,7 @@ export function createMemoryRemiseRepository(): RemiseRepository {
               remise.raisonSociale.toLowerCase().includes(raisonSociale.toLowerCase())) &&
             (!dateDebut || remise.date >= dateDebut) &&
             (!dateFin || remise.date <= dateFin) &&
+            (!devise || remise.devise === devise) &&
             (!numero || remise.numero.toLowerCase().includes(numero.toLowerCase())),
         )
         .sort((a, b) => b.date.localeCompare(a.date) || b.numero.localeCompare(a.numero));
@@ -131,7 +136,7 @@ function toRemiseRow(remise: (typeof testRemises)[number]): RemiseRow {
     siren: remise.siren,
     raisonSociale: remise.raisonSociale,
     dateTraitement: remise.date,
-    devise: 'EUR',
+    devise: remise.devise,
     transactionCount: remise.amounts.length,
     totalAmount: remise.amounts.reduce((total, amount) => total + amount, 0),
     transactions: remise.amounts.map((montant, index) => ({
@@ -140,7 +145,7 @@ function toRemiseRow(remise: (typeof testRemises)[number]): RemiseRow {
       numeroCarte: `49701*******000${index}`,
       reseau: 'CB',
       numeroAutorisation: `${remise.numero.slice(-3)}00${index}`,
-      devise: 'EUR',
+      devise: remise.devise,
       montant,
     })),
   };
@@ -214,7 +219,8 @@ export function createMemoryUnpaidRepository(): UnpaidRepository {
         (!filters.dateFin || row.dateRemise <= filters.dateFin) &&
         (!filters.numeroDossier ||
           row.numeroDossier.toLowerCase().includes(filters.numeroDossier.toLowerCase())) &&
-        (!filters.motifCode || row.motifCode === filters.motifCode),
+        (!filters.motifCode || row.motifCode === filters.motifCode) &&
+        (!filters.devise || row.devise === filters.devise),
     );
 
   return {
@@ -253,11 +259,12 @@ export function createMemoryUnpaidRepository(): UnpaidRepository {
 // Regroupement par mois ou par jour selon la granularité, comme le repository Prisma.
 export function createMemoryStatsRepository(): StatsRepository {
   const inScope = (
-    { siren, raisonSociale, dateDebut, dateFin }: StatsFilters,
-    row: { siren: string; raisonSociale: string; date: string },
+    { siren, raisonSociale, dateDebut, dateFin, devise }: StatsFilters,
+    row: { siren: string; raisonSociale: string; date: string; devise: string },
   ) =>
     (!siren || row.siren === siren) &&
     (!raisonSociale || row.raisonSociale.toLowerCase().includes(raisonSociale.toLowerCase())) &&
+    (!devise || row.devise === devise) &&
     row.date >= dateDebut &&
     row.date <= dateFin;
 
@@ -316,14 +323,15 @@ export const fakePdfRenderer: PdfRenderer = async (html, { landscape }) =>
 // TreasuryRepository en mémoire, on refait le cumul de la requête SQL
 export function createMemoryTreasuryRepository(): TreasuryRepository {
   return {
-    async findAnnouncements({ siren, raisonSociale, dateValeur }) {
+    async findAnnouncements({ siren, raisonSociale, dateValeur, devise }) {
       const rows = new Map<string, TreasuryRow>();
       for (const remise of testRemises) {
         if (
           (siren && remise.siren !== siren) ||
           (raisonSociale &&
             !remise.raisonSociale.toLowerCase().includes(raisonSociale.toLowerCase())) ||
-          (dateValeur && remise.date !== dateValeur)
+          (dateValeur && remise.date !== dateValeur) ||
+          (devise && remise.devise !== devise)
         ) {
           continue;
         }

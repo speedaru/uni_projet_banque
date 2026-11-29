@@ -72,14 +72,14 @@ describe('accueil + evolution tresorerie', () => {
     expect(response.text).toContain('Solde global');
     expect(response.text).toContain('Comptes en négatif');
     // 150,50 + 20 - 220 + 945
-    expect(response.text).toContain('895,50 €');
+    expect(response.text).toContain('895,50 EUR');
   });
 
   test('client limité à son entreprise', async () => {
     const response = await (await loginAs(app, 'client')).get('/client');
 
     // 150,50 + 20
-    expect(response.text).toContain('170,50 €');
+    expect(response.text).toContain('170,50 EUR');
     expect(response.text).not.toContain('Comptes en négatif');
   });
 

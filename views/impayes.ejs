@@ -71,6 +71,15 @@
   </div>
   <input type="hidden" name="tri" value="<%= sort.key %>" />
   <input type="hidden" name="ordre" value="<%= sort.order %>" />
+  <div class="champ">
+    <label for="devise">Devise</label>
+    <select id="devise" name="devise" class="liste">
+      <option value="">Toutes</option>
+      <% devises.forEach((devise) => { %>
+      <option value="<%= devise %>" <%= filters.devise === devise ? 'selected' : '' %>><%= devise %></option>
+      <% }) %>
+    </select>
+  </div>
   <div class="actions">
     <button type="submit" class="bouton bouton-principal"><%- icon('search', 18) %> Rechercher</button>
     <a class="bouton bouton-fantome" href="?"><%- icon('reset', 18) %> Réinitialiser</a>

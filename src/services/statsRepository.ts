@@ -10,6 +10,8 @@ export interface StatsFilters {
   dateDebut: string;
   dateFin: string;
   granularity: Granularity;
+  devise?: string;
+  // Code devise ISO A� 3 lettres ; absent = toutes
 }
 
 // Un point du graphique d'évolution

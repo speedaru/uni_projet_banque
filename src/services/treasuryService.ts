@@ -1,4 +1,4 @@
-import { Query, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
 import type { TreasuryFilters, TreasuryRow } from './treasuryRepository';
 
 export type TreasurySortKey = 'siren' | 'montant';
@@ -16,6 +16,7 @@ export function parseTreasuryFilters(query: Query): { filters: TreasuryFilters; 
     siren: readSiren(query.siren, errors),
     raisonSociale: text(query.raisonSociale) || undefined,
     dateValeur: readIsoDate(query.dateValeur, 'La date de valeur', errors),
+    devise: readDevise(query.devise, errors),
   };
 
   return { filters: withoutEmpty(filters), errors };
@@ -45,10 +46,27 @@ export function sortTreasuryRows(rows: TreasuryRow[], { key, order }: TreasurySo
   });
 }
 
-export function sumTreasury(rows: TreasuryRow[]) {
-  return {
-    transactionCount: rows.reduce((total, row) => total + row.transactionCount, 0),
-    // Arrondi au centime pour éviter les erreurs de virgule flottante
-    totalAmount: Math.round(rows.reduce((total, row) => total + row.totalAmount, 0) * 100) / 100,
-  };
+export interface TreasuryTotals {
+  devise: string;
+  transactionCount: number;
+  totalAmount: number;
+}
+
+// Un total par devise : additionner des euros et des dollars ne veut rien dire.
+// Les devises sont triées pour un affichage stable, l'arrondi évite les erreurs de virgule flottante.
+export function sumTreasury(rows: TreasuryRow[]): TreasuryTotals[] {
+  const totals = new Map<string, TreasuryTotals>();
+  for (const row of rows) {
+    const total = totals.get(row.devise) ?? {
+      devise: row.devise,
+      transactionCount: 0,
+      totalAmount: 0,
+    };
+    total.transactionCount += row.transactionCount;
+    total.totalAmount += row.totalAmount;
+    totals.set(row.devise, total);
+  }
+  return [...totals.values()]
+    .map((total) => ({ ...total, totalAmount: Math.round(total.totalAmount * 100) / 100 }))
+    .sort((a, b) => a.devise.localeCompare(b.devise));
 }

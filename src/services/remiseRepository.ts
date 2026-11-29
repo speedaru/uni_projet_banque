@@ -8,6 +8,8 @@ export interface RemiseFilters {
   dateFin?: string;
   // Recherche partielle sur le numéro de remise (US7)
   numero?: string;
+  devise?: string;
+  // Code devise ISO A� 3 lettres ; absent = toutes
 }
 
 export interface Pagination {

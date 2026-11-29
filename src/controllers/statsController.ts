@@ -7,6 +7,7 @@ import '../lib/session';
 import type { PdfRenderer } from '../services/export/pdfExport';
 import { extractionLabel, fileDate, formatSiren, reportTitle } from '../services/export/report';
 import type { StatsRepository } from '../services/statsRepository';
+import { DEVISES } from '../services/searchCriteria';
 import { buildChartData, parseStatsCriteria } from '../services/statsService';
 
 // Scripts intégrés au PDF (la page est rendue par Puppeteer sans accès au serveur) :
@@ -79,6 +80,7 @@ export function createStatsController(stats: StatsRepository, renderPdf: PdfRend
         filters: criteria.filters,
         period: criteria.period,
         chartType: criteria.chartType,
+        devises: DEVISES,
         errors: criteria.errors,
         dataUrl: `${base}/donnees?${query}`,
         pdfUrl: `${base}/export?${query}`,

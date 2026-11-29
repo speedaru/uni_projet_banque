@@ -66,7 +66,7 @@ export function createHomeLoader(deps: BusinessDependencies): HomeLoader {
 
     return {
       kpis: {
-        balance: sumTreasury(rows).totalAmount,
+        balances: sumTreasury(rows),
         negativeAccounts: rows.filter((row) => row.totalAmount < 0).length,
         unpaid: chart.totals.unpaid,
         unpaidCount: chart.totals.unpaidCount,

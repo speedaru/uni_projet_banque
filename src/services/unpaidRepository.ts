@@ -12,6 +12,8 @@ export interface UnpaidFilters {
   numeroDossier?: string;
   // Code du motif d'impayé (01 à 08) : liste des impayés d'un motif (Epic 4, US5)
   motifCode?: string;
+  devise?: string;
+  // Code devise ISO A� 3 lettres ; absent = toutes
 }
 
 // Tri des impayés (US2) : par date de remise (défaut) ou par montant de l'impayé.

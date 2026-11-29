@@ -1,5 +1,5 @@
 import { motifLabel } from '../lib/motifs';
-import { Query, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
 import { withoutEmpty } from './treasuryService';
 import type { UnpaidFilters, UnpaidSort } from './unpaidRepository';
 
@@ -13,6 +13,7 @@ export function parseUnpaidFilters(query: Query): { filters: UnpaidFilters; erro
     dateFin: readIsoDate(query.dateFin, 'La date de fin', errors),
     numeroDossier: text(query.numeroDossier) || undefined,
     motifCode: text(query.motifCode) || undefined,
+    devise: readDevise(query.devise, errors),
   };
 
   if (filters.motifCode && !motifLabel(filters.motifCode)) {

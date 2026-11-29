@@ -37,6 +37,18 @@
       <input id="dateValeur" name="dateValeur" type="date" value="<%= filters.dateValeur ?? '' %>" />
     </div>
   </div>
+  <div class="champ">
+    <label for="devise">Devise</label>
+    <div class="champ-icone">
+      <%- icon('card', 18) %>
+      <select id="devise" name="devise" class="liste">
+        <option value="">Toutes</option>
+        <% devises.forEach((devise) => { %>
+        <option value="<%= devise %>" <%= filters.devise === devise ? 'selected' : '' %>><%= devise %></option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
   <input type="hidden" name="tri" value="<%= sort.key %>" />
   <input type="hidden" name="ordre" value="<%= sort.order %>" />
   <div class="actions">
@@ -60,15 +72,17 @@
   const negativeCount = rows.filter((row) => row.totalAmount < 0).length;
 %>
 <section class="indicateurs">
+  <% totals.forEach((total) => { %>
   <div class="indicateur">
     <span class="indicateur-icone teinte-0"><%- icon('wallet', 22) %></span>
-    <span class="indicateur-libelle">Solde total</span>
-    <strong class="<%= totals.totalAmount < 0 ? 'texte-negatif' : '' %>"><%= formatAmount(totals.totalAmount) %> €</strong>
+    <span class="indicateur-libelle">Solde total <%= total.devise %></span>
+    <strong class="<%= total.totalAmount < 0 ? 'texte-negatif' : '' %>"><%= formatAmount(total.totalAmount) %> <%= total.devise %></strong>
   </div>
+  <% }) %>
   <div class="indicateur">
     <span class="indicateur-icone teinte-1"><%- icon('card', 22) %></span>
     <span class="indicateur-libelle">Transactions</span>
-    <strong><%= totals.transactionCount.toLocaleString('fr-FR') %></strong>
+    <strong><%= totals.reduce((sum, total) => sum + total.transactionCount, 0).toLocaleString('fr-FR') %></strong>
   </div>
   <div class="indicateur">
     <span class="indicateur-icone <%= negativeCount > 0 ? 'teinte-danger' : 'teinte-2' %>"><%- icon('alert', 22) %></span>
@@ -133,12 +147,14 @@
       </tbody>
       <% if (rows.length > 1) { %>
       <tfoot>
+        <% totals.forEach((total) => { %>
         <tr>
-          <th colspan="2">Total</th>
-          <th class="nombre"><%= totals.transactionCount %></th>
-          <th><span class="devise">EUR</span></th>
-          <th class="nombre<%= totals.totalAmount < 0 ? ' negatif' : '' %>"><%= formatAmount(totals.totalAmount) %></th>
+          <th colspan="2">Total <%= total.devise %></th>
+          <th class="nombre"><%= total.transactionCount %></th>
+          <th><span class="devise"><%= total.devise %></span></th>
+          <th class="nombre<%= total.totalAmount < 0 ? ' negatif' : '' %>"><%= formatAmount(total.totalAmount) %></th>
         </tr>
+        <% }) %>
       </tfoot>
       <% } %>
     </table>

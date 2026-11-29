@@ -17,6 +17,7 @@ import {
   parsePagination,
   parseRemiseFilters,
 } from '../services/remiseService';
+import { DEVISES } from '../services/searchCriteria';
 import { criteriaParams } from './criteriaParams';
 
 // Écran « Recherche de remises » (Epic 2) et ses exports (Epic 5), communs au PO et au Client
@@ -62,6 +63,7 @@ export function createRemiseController(remises: RemiseRepository, renderPdf: Pdf
         result,
         pagination,
         pageSizes: PAGE_SIZES,
+        devises: DEVISES,
         totalPages: pageCount(result.total, pagination.pageSize),
         pageUrl,
         exportParams: params,

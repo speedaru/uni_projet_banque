@@ -54,7 +54,25 @@ describe('treasuryService', () => {
   });
 
   test('somme des montants', () => {
-    expect(sumTreasury(rows)).toEqual({ transactionCount: 7, totalAmount: 895.5 });
+    expect(sumTreasury(rows)).toEqual([{ devise: 'EUR', transactionCount: 7, totalAmount: 895.5 }]);
+  });
+
+  test('somme séparée par devise', () => {
+    const multi = [
+      ...rows,
+      {
+        siren: '456278556',
+        raisonSociale: 'C',
+        transactionCount: 1,
+        devise: 'USD',
+        totalAmount: 12,
+      },
+    ];
+
+    expect(sumTreasury(multi)).toEqual([
+      { devise: 'EUR', transactionCount: 7, totalAmount: 895.5 },
+      { devise: 'USD', transactionCount: 1, totalAmount: 12 },
+    ]);
   });
 
   test('formats français', () => {
@@ -104,6 +122,18 @@ describe('écran annonces de trésorerie', () => {
     const response = await (await loginAs(app, 'po')).get('/po/tresorerie?tri=montant&ordre=desc');
 
     expect(sirensInPage(response.text)).toEqual(['456278556', '123456789', '552100554']);
+  });
+
+  test('filtre devise', async () => {
+    const response = await (await loginAs(app, 'po')).get('/po/tresorerie?devise=USD');
+
+    expect(sirensInPage(response.text)).toEqual(['456278556']);
+  });
+
+  test('devise inconnue = message d erreur', async () => {
+    const response = await (await loginAs(app, 'po')).get('/po/tresorerie?devise=XXX');
+
+    expect(response.text).toContain('devise est inconnue');
   });
 
   test('SIREN invalide = message d erreur', async () => {

@@ -13,6 +13,7 @@ import {
   sumTreasury,
   TreasurySortKey,
 } from '../services/treasuryService';
+import { DEVISES } from '../services/searchCriteria';
 import { criteriaParams } from './criteriaParams';
 
 // Écran « Annonces de trésorerie » (Epic 1) et ses exports (Epic 5), communs au PO et au Client
@@ -59,6 +60,7 @@ export function createTreasuryController(treasury: TreasuryRepository, renderPdf
         sortUrl,
         rows,
         totals: sumTreasury(rows),
+        devises: DEVISES,
         exportParams: { ...params, tri: sort.key, ordre: sort.order },
         // Données du graphique d'évolution (Epic 1, US7) : 4 derniers mois, mêmes entreprises
         chartDataUrl: `${(req.baseUrl + req.path).replace(/\/tresorerie$/, '/statistiques/donnees')}?${new URLSearchParams(
@@ -66,6 +68,7 @@ export function createTreasuryController(treasury: TreasuryRepository, renderPdf
             periode: '4mois',
             ...(params.siren ? { siren: params.siren } : {}),
             ...(params.raisonSociale ? { raisonSociale: params.raisonSociale } : {}),
+            ...(params.devise ? { devise: params.devise } : {}),
           },
         )}`,
         clientSiren: user.siren ?? '',

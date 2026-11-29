@@ -7,7 +7,7 @@ const roundCents = (amount: number) => Math.round(amount * 100) / 100;
 
 // Transactions impayées correspondant aux critères
 function transactionWhere(filters: UnpaidFilters): Prisma.TransactionWhereInput {
-  const { siren, raisonSociale, dateDebut, dateFin, numeroDossier, motifCode } = filters;
+  const { siren, raisonSociale, dateDebut, dateFin, numeroDossier, motifCode, devise } = filters;
   return {
     impaye:
       numeroDossier || motifCode
@@ -22,6 +22,7 @@ function transactionWhere(filters: UnpaidFilters): Prisma.TransactionWhereInput 
         : { isNot: null },
     remise: {
       siren,
+      devise,
       entreprise: raisonSociale
         ? { raisonSociale: { contains: raisonSociale, mode: 'insensitive' } }
         : undefined,
@@ -81,7 +82,15 @@ export const prismaUnpaidRepository: UnpaidRepository = {
     };
   },
 
-  async summaryBySiren({ siren, raisonSociale, dateDebut, dateFin, numeroDossier, motifCode }) {
+  async summaryBySiren({
+    siren,
+    raisonSociale,
+    dateDebut,
+    dateFin,
+    numeroDossier,
+    motifCode,
+    devise,
+  }) {
     const conditions = [Prisma.sql`TRUE`];
     if (siren) {
       conditions.push(Prisma.sql`e.siren = ${siren}`);
@@ -100,6 +109,9 @@ export const prismaUnpaidRepository: UnpaidRepository = {
     }
     if (motifCode) {
       conditions.push(Prisma.sql`i."motifCode" = ${motifCode}`);
+    }
+    if (devise) {
+      conditions.push(Prisma.sql`r.devise = ${devise}`);
     }
 
     const rows = await prisma.$queryRaw<

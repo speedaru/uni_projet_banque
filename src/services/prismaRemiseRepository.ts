@@ -36,9 +36,10 @@ function toRemiseRow(remise: RemiseWithDetails): RemiseRow {
 }
 
 export const prismaRemiseRepository: RemiseRepository = {
-  async search({ siren, raisonSociale, dateDebut, dateFin, numero }, { page, pageSize }) {
+  async search({ siren, raisonSociale, dateDebut, dateFin, numero, devise }, { page, pageSize }) {
     const where: Prisma.RemiseWhereInput = {
       siren,
+      devise,
       numero: numero ? { contains: numero, mode: 'insensitive' } : undefined,
       entreprise: raisonSociale
         ? { raisonSociale: { contains: raisonSociale, mode: 'insensitive' } }

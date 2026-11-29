@@ -22,7 +22,7 @@ const report: Report = {
     ['Fleurs & Co', 1234.5],
     ['Dupont; "SARL"', -45],
   ],
-  totals: ['Total', 1189.5],
+  totals: [['Total', 1189.5]],
 };
 
 // Supertest renvoie un flux pour les fichiers binaires, on le recolle en Buffer
@@ -67,6 +67,30 @@ describe('rapports', () => {
     expect(title).toBe(
       "ANNONCES DE TRÉSORERIE DE L'ENTREPRISE DUPONT SARL N° SIREN 456 278 556 DU 02/06/2026",
     );
+  });
+
+  test('treasury totals are split per currency', () => {
+    const rows = [
+      {
+        siren: '456278556',
+        raisonSociale: 'Dupont SARL',
+        transactionCount: 1,
+        devise: 'EUR',
+        totalAmount: 10,
+      },
+      {
+        siren: '456278556',
+        raisonSociale: 'Dupont SARL',
+        transactionCount: 2,
+        devise: 'USD',
+        totalAmount: 30,
+      },
+    ];
+
+    expect(treasuryReport({}, rows).totals).toEqual([
+      ['Total', '', 1, 'EUR', 10],
+      ['Total', '', 2, 'USD', 30],
+    ]);
   });
 
   test('title for remises export over a period', () => {

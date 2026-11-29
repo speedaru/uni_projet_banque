@@ -10,6 +10,12 @@ import { extractionLabel, fileDate, formatSiren, Report, reportTitle } from './r
 
 const sens = (amount: number) => (amount < 0 ? '-' : '+');
 
+// Devise A� afficher sur la ligne de total : seulement si les lignes sont mono-devise
+const uniqueDevise = (rows: { devise: string }[]) => {
+  const devises = new Set(rows.map((row) => row.devise));
+  return devises.size === 1 ? [...devises][0] : '';
+};
+
 // « DE L'ENTREPRISE DUPONT SARL N° SIREN 456 278 556 » (Epic 5, US4) dès qu'une seule entreprise
 // est concernée : filtre sur le SIREN, ou résultats d'une seule entreprise (ex. filtre « Dupont »)
 export function companySubject(
@@ -57,7 +63,13 @@ export function treasuryReport(filters: TreasuryFilters, rows: TreasuryRow[], no
     ]),
     totals:
       rows.length > 1
-        ? ['Total', '', totals.transactionCount, 'EUR', totals.totalAmount]
+        ? totals.map((total) => [
+            'Total',
+            '',
+            total.transactionCount,
+            total.devise,
+            total.totalAmount,
+          ])
         : undefined,
   };
   return report;
@@ -158,7 +170,9 @@ export function unpaidReport(
       row.montant,
       row.libelle,
     ]),
-    totals: ['Total', '', '', '', '', '', 'EUR', totalAmount, `${rows.length} impayé(s)`],
+    totals: [
+      ['Total', '', '', '', '', '', uniqueDevise(rows), totalAmount, `${rows.length} impayé(s)`],
+    ],
   };
   return report;
 }
@@ -186,7 +200,7 @@ export function unpaidSummaryReport(
       { label: 'Montant total', type: 'amount' },
     ],
     rows: rows.map((row) => [row.siren, row.raisonSociale, row.count, row.totalAmount]),
-    totals: ['Total', '', rows.reduce((sum, row) => sum + row.count, 0), totalAmount],
+    totals: [['Total', '', rows.reduce((sum, row) => sum + row.count, 0), totalAmount]],
   };
   return report;
 }
@@ -218,7 +232,9 @@ export function remiseDetailReport(remise: RemiseRow, now = new Date()) {
       transaction.montant,
       sens(transaction.montant),
     ]),
-    totals: ['Total', '', '', '', '', 'EUR', remise.totalAmount, sens(remise.totalAmount)],
+    totals: [
+      ['Total', '', '', '', '', remise.devise, remise.totalAmount, sens(remise.totalAmount)],
+    ],
   };
   return report;
 }
