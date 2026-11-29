@@ -35,12 +35,12 @@ Contrôle d'accès (Epic 7) : le client ne voit que les données de son SIREN (y
 
 À installer sur votre machine avant de pouvoir travailler sur le projet :
 
-| Outil                                              | Version conseillée  | À quoi ça sert                                                                                                              |
-| -------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                     | **24 ou plus**      | Exécute le serveur Express et tous les outils du projet (npm, TypeScript, Prisma...)                                        |
-| npm                                                | Fourni avec Node.js | Gestionnaire de paquets — installe toutes les dépendances du projet                                                         |
-| [Git](https://git-scm.com/)                        | Récente             | Gestion de version, travail en branches/PR                                                                                  |
-| [PostgreSQL](https://www.postgresql.org/download/) | 15+                 | Base de données relationnelle utilisée en local pour développer (une instance séparée tourne aussi sur le VPS pour la prod) |
+| Outil                                              | Version conseillée  | À quoi ça sert                                                                                                            |
+| -------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [Node.js](https://nodejs.org/)                     | **24 ou plus**      | Exécute le serveur Express et tous les outils du projet (npm, TypeScript, Prisma...)                                      |
+| npm                                                | Fourni avec Node.js | Gestionnaire de paquets — installe toutes les dépendances du projet                                                       |
+| [Git](https://git-scm.com/)                        | Récente             | Gestion de version, travail en branches/PR                                                                                |
+| [PostgreSQL](https://www.postgresql.org/download/) | 15+                 | Base de données relationnelle utilisée en local pour développer (une instance séparée est prévue sur le VPS pour la prod) |
 
 > ⚠️ **Node 24 minimum, ce n'est pas indicatif** : avec Node 20 ou 22 (npm 10), `npm ci` refuse le
 > `package-lock.json` du projet et l'installation échoue. C'est aussi la version utilisée par

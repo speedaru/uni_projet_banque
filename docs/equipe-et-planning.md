@@ -102,15 +102,17 @@ Epic 4 (stretch, uniquement si le planning le permet — voir `scope-and-stack.f
 
 **Si le planning est serré à ce stade, l'Epic 4 est la première chose qu'on coupe** (voir la règle de priorisation dans `scope-and-stack.fr.md` §3.3) — le temps se reporte sur la stabilisation et les livrables.
 
+Le déploiement a finalement glissé après la soutenance : les 2 semaines de la phase 4 ont été absorbées par l'Epic 4, les corrections et la préparation du cahier de tests. Il se fait dans la marge jusqu'au 15/12 (voir `planning-gantt.md`).
+
 ### Phase 5 — Finalisation & soutenance (24/11 → 30/11, 1 semaine + marge jusqu'au 15/12)
 
-| Qui              | Sur quoi                                                                         |
-| ---------------- | -------------------------------------------------------------------------------- |
-| Toute l'équipe   | Bug bash final, relecture du code source (commentaires), répétition de la démo   |
-| Scrum Master     | Finalise le PowerPoint (organisation, déroulement, bilan)                        |
-| Un·e volontaire  | Enregistre le manuel utilisateur (vidéo YouTube/MP4)                             |
-| Technical Leader | Vérifie que l'application déployée est stable pour la démo du 30/11              |
-| Toute l'équipe   | Dépôt des livrables sur le Google Drive de l'équipe (au plus tard le 15/12/2026) |
+| Qui              | Sur quoi                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| Toute l'équipe   | Bug bash final, relecture du code source (commentaires), répétition de la démo      |
+| Scrum Master     | Finalise le PowerPoint (organisation, déroulement, bilan)                           |
+| Un·e volontaire  | Enregistre le manuel utilisateur (vidéo YouTube/MP4)                                |
+| Technical Leader | Vérifie que l'application locale est stable pour la démo du 30/11 ; déploie ensuite |
+| Toute l'équipe   | Dépôt des livrables sur le Google Drive de l'équipe (au plus tard le 15/12/2026)    |
 
 ## 4. Livrables : qui porte quoi
 
