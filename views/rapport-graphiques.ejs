@@ -19,7 +19,8 @@
       .chiffre span { display: block; color: #5d6b82; font-size: 9px; }
       .chiffre strong { font-size: 13px; }
       .negatif { color: #d92d20; }
-      .motifs { display: flex; gap: 16px; align-items: flex-start; page-break-inside: avoid; }
+      .bloc-motifs { break-inside: avoid; }
+      .motifs { display: flex; gap: 16px; align-items: flex-start; }
       table { flex: 1; border-collapse: collapse; }
       th { padding: 5px 7px; background: #0b1b34; color: #fff; font-size: 9px; text-align: left; text-transform: uppercase; }
       td { padding: 5px 7px; border-bottom: 1px solid #e3e8f1; }
@@ -44,25 +45,28 @@
     <h2>ÉVOLUTION DES IMPAYÉS ET DU CHIFFRE D'AFFAIRES</h2>
     <div style="width: 1000px; height: 300px"><canvas id="evolution" width="1000" height="300"></canvas></div>
 
-    <h2>IMPAYÉS PAR MOTIF</h2>
-    <div class="motifs">
-      <div style="width: 260px; height: 240px"><canvas id="motifs" width="260" height="240"></canvas></div>
-      <table>
-        <thead>
-          <tr><th></th><th>Code</th><th>Motif</th><th class="nombre">Nombre</th><th class="nombre">Montant</th></tr>
-        </thead>
-        <tbody>
-          <% data.motifs.forEach((motif, index) => { %>
-          <tr>
-            <td><span class="puce" data-index="<%= index %>"></span></td>
-            <td><%= motif.code %></td>
-            <td><%= motif.libelle %></td>
-            <td class="nombre"><%= motif.count %></td>
-            <td class="nombre negatif"><%= formatAmount(-motif.amount) %></td>
-          </tr>
-          <% }) %>
-        </tbody>
-      </table>
+    <%# Titre, camembert et tableau restent ensemble : le titre ne doit pas rester seul en bas de page %>
+    <div class="bloc-motifs">
+      <h2>IMPAYÉS PAR MOTIF</h2>
+      <div class="motifs">
+        <div style="width: 260px; height: 240px"><canvas id="motifs" width="260" height="240"></canvas></div>
+        <table>
+          <thead>
+            <tr><th></th><th>Code</th><th>Motif</th><th class="nombre">Nombre</th><th class="nombre">Montant</th></tr>
+          </thead>
+          <tbody>
+            <% data.motifs.forEach((motif, index) => { %>
+            <tr>
+              <td><span class="puce" data-index="<%= index %>"></span></td>
+              <td><%= motif.code %></td>
+              <td><%= motif.libelle %></td>
+              <td class="nombre"><%= motif.count %></td>
+              <td class="nombre negatif"><%= formatAmount(-motif.amount) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <script><%- chartScript %></script>
