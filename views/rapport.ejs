@@ -63,11 +63,13 @@
       </tbody>
       <% if (report.totals) { %>
       <tfoot>
+        <% report.totals.forEach((totals) => { %>
         <tr>
-          <% report.totals.forEach((value, index) => { const c = cell(value, report.columns[index]); %>
+          <% totals.forEach((value, index) => { const c = cell(value, report.columns[index]); %>
           <td class="<%= c.className %>"><%= c.text %></td>
           <% }) %>
         </tr>
+        <% }) %>
       </tfoot>
       <% } %>
     </table>
