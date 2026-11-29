@@ -25,35 +25,35 @@ const report: Report = {
   totals: ['Total', 1189.5],
 };
 
-// Supertest : récupère le corps binaire d'un fichier téléchargé
+// Supertest renvoie un flux pour les fichiers binaires, on le recolle en Buffer
 const binary = (res: Response, callback: (error: Error | null, body: Buffer) => void) => {
   const chunks: Buffer[] = [];
   res.on('data', (chunk: Buffer) => chunks.push(chunk));
   res.on('end', () => callback(null, Buffer.concat(chunks)));
 };
 
-describe('Rapports', () => {
-  it('met le titre en majuscules en conservant les accents (US4)', () => {
+describe('rapports', () => {
+  test('titre en majuscules, accents conservés (US4)', () => {
     expect(reportTitle("Liste des remises de l'entreprise Dupont")).toBe(
       "LISTE DES REMISES DE L'ENTREPRISE DUPONT",
     );
     expect(reportTitle('Détail')).toBe('DÉTAIL');
   });
 
-  it('indique la date d’extraction au format de la spécification (US5)', () => {
+  test('date extraction au format spec (US5)', () => {
     expect(extractionLabel(new Date('2022-10-07T10:00:00Z'))).toBe('EXTRAIT DU 07/10/2022');
   });
 
-  it('formate le SIREN par groupes de 3 chiffres', () => {
+  test('SIREN par groupes de 3', () => {
     expect(formatSiren('456278556')).toBe('456 278 556');
   });
 
-  it('n’accepte que les formats XLS, CSV et PDF', () => {
+  test('only xls/csv/pdf', () => {
     expect(parseExportFormat('pdf')).toBe('pdf');
     expect(parseExportFormat('exe')).toBeUndefined();
   });
 
-  it('titre de l’export trésorerie pour une entreprise et une date', () => {
+  test('title for treasury export (company + date)', () => {
     const title = treasuryReport({ siren: '456278556', dateValeur: '2026-06-02' }, [
       {
         siren: '456278556',
@@ -69,21 +69,21 @@ describe('Rapports', () => {
     );
   });
 
-  it('titre de l’export des remises sur une période', () => {
+  test('title for remises export over a period', () => {
     const title = remisesReport({ dateDebut: '2026-06-01', dateFin: '2026-06-30' }, []).title;
 
     expect(title).toBe('LISTE DES REMISES DE TOUTES LES ENTREPRISES DU 01/06/2026 AU 30/06/2026');
   });
 });
 
-describe('Export CSV', () => {
+describe('CSV', () => {
   const csv = toCsv(report).toString('utf8');
 
-  it('commence par un BOM UTF-8 pour Excel', () => {
+  test('BOM utf-8 for Excel', () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff);
   });
 
-  it('contient le titre, la date d’extraction et le tableau', () => {
+  test('title, date, table', () => {
     const lines = csv.slice(1).split('\r\n');
 
     expect(lines[0]).toBe('LISTE DES REMISES');
@@ -92,17 +92,17 @@ describe('Export CSV', () => {
     expect(lines[4]).toBe('Fleurs & Co;1234,50');
   });
 
-  it('échappe les séparateurs et les guillemets', () => {
+  test('escape separators and quotes', () => {
     expect(csv).toContain('"Dupont; ""SARL""";-45,00');
   });
 
-  it('ajoute la ligne de total', () => {
+  test('total line', () => {
     expect(csv).toContain('Total;1189,50');
   });
 });
 
-describe('Export XLS', () => {
-  it('produit un classeur Excel avec titre, date et montants numériques', async () => {
+describe('XLS', () => {
+  test('excel workbook with title, date and numeric amounts', async () => {
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load((await toXlsx(report)) as unknown as ExcelJS.Buffer);
     const sheet = workbook.getWorksheet('Rapport')!;
@@ -112,16 +112,16 @@ describe('Export XLS', () => {
     expect(sheet.getCell('A4').value).toBe('Raison sociale');
     expect(sheet.getCell('B5').value).toBe(1234.5);
     expect(sheet.getCell('B5').numFmt).toBe('#,##0.00');
-    // Montant négatif en rouge
+    // montant negatif en rouge
     expect(sheet.getCell('B6').font?.color?.argb).toBe('FFD92D20');
     expect(sheet.getCell('A7').value).toBe('Total');
   });
 });
 
-describe('Téléchargement des exports', () => {
+describe('telechargement des exports', () => {
   const { app } = createTestApp();
 
-  it('exporte la trésorerie en CSV', async () => {
+  test('treasury CSV', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/tresorerie/export?format=csv&siren=552100554');
@@ -136,7 +136,7 @@ describe('Téléchargement des exports', () => {
     expect(response.text).toContain('552100554;Garage Leroy;2;EUR;-220,00');
   });
 
-  it('exporte la trésorerie en XLS (classeur Excel)', async () => {
+  test('treasury XLS', async () => {
     const response = await (
       await loginAs(app, 'po')
     )
@@ -152,7 +152,7 @@ describe('Téléchargement des exports', () => {
     );
   });
 
-  it('exporte toutes les remises en PDF, en paysage', async () => {
+  test('all remises as PDF, landscape', async () => {
     const response = await (
       await loginAs(app, 'po')
     )
@@ -169,7 +169,7 @@ describe('Téléchargement des exports', () => {
     }
   });
 
-  it('exporte le détail d’une remise', async () => {
+  test('detail of one remise', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/remises/R000003/export?format=csv');
 
     expect(response.text).toContain(
@@ -179,13 +179,13 @@ describe('Téléchargement des exports', () => {
     expect(response.text).toContain('Total;;;;;EUR;-220,00;-');
   });
 
-  it('refuse un format inconnu', async () => {
+  test('unknown format -> 400', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/tresorerie/export?format=doc');
 
     expect(response.status).toBe(400);
   });
 
-  it('le client n’exporte que ses propres données (Epic 7)', async () => {
+  test('client export only own data', async () => {
     const response = await (
       await loginAs(app, 'client')
     ).get('/client/remises/export?format=csv&siren=552100554');
@@ -194,7 +194,7 @@ describe('Téléchargement des exports', () => {
     expect(response.text).not.toContain('Garage Leroy');
   });
 
-  it('le client ne peut pas exporter le détail d’une remise d’une autre entreprise', async () => {
+  test('client cannot export detail of another company remise', async () => {
     const response = await (
       await loginAs(app, 'client')
     ).get('/client/remises/R000003/export?format=csv');
@@ -202,7 +202,7 @@ describe('Téléchargement des exports', () => {
     expect(response.status).toBe(404);
   });
 
-  it('les écrans proposent le choix du format par boutons radio', async () => {
+  test('screens have radio buttons for the 3 formats', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/remises');
 
     expect(response.text).toContain('action="/po/remises/export"');

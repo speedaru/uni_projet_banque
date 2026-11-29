@@ -7,15 +7,16 @@ import {
 } from '../src/services/statsService';
 import { createTestApp, loginAs } from './helpers/testApp';
 
+// date figée pour ne pas dépendre du jour où on lance les tests
 const today = new Date('2026-09-23T10:00:00Z');
 
 describe('statsService', () => {
-  it('calcule 4 et 12 mois glissants (mois en cours inclus)', () => {
+  test('rolling 4 / 12 months include current month', () => {
     expect(rollingMonths(4, today)).toEqual({ dateDebut: '2026-06-01', dateFin: '2026-09-30' });
     expect(rollingMonths(12, today)).toEqual({ dateDebut: '2025-10-01', dateFin: '2026-09-30' });
   });
 
-  it('utilise par défaut 4 mois glissants en histogramme, par mois', () => {
+  test('defaults: 4 months, histogram, monthly', () => {
     const { filters, period, chartType, errors } = parseStatsCriteria({}, today);
 
     expect(errors).toEqual([]);
@@ -28,7 +29,7 @@ describe('statsService', () => {
     });
   });
 
-  it('affiche une plage courte par jour et une plage longue par mois', () => {
+  test('short range by day, long range by month', () => {
     const short = parseStatsCriteria(
       { periode: 'plage', dateDebut: '2026-06-01', dateFin: '2026-06-30' },
       today,
@@ -42,13 +43,13 @@ describe('statsService', () => {
     expect(long.filters.granularity).toBe('month');
   });
 
-  it('exige les deux dates pour une plage', () => {
+  test('plage needs both dates', () => {
     expect(parseStatsCriteria({ periode: 'plage', dateDebut: '2026-06-01' }, today).errors).toEqual(
       ['Indiquez une date de début et une date de fin.'],
     );
   });
 
-  it('liste toutes les périodes, même sans activité', () => {
+  test('list all periods even empty ones', () => {
     expect(periodsBetween('2026-06-15', '2026-09-02', 'month')).toEqual([
       '2026-06',
       '2026-07',
@@ -62,12 +63,12 @@ describe('statsService', () => {
     ]);
   });
 
-  it('libelle les mois et les jours en français', () => {
+  test('french labels', () => {
     expect(periodLabel('2026-08')).toBe('août 2026');
     expect(periodLabel('2026-06-02')).toBe('02/06');
   });
 
-  it('prépare les séries du graphique et le taux d’impayés', () => {
+  test('chart series + unpaid rate', () => {
     const data = buildChartData(
       { dateDebut: '2026-06-01', dateFin: '2026-07-31', granularity: 'month' },
       [{ period: '2026-07', unpaidAmount: 50, unpaidCount: 2, revenue: 1000 }],
@@ -81,12 +82,12 @@ describe('statsService', () => {
   });
 });
 
-describe('Écran « Statistiques »', () => {
+describe('ecran statistiques', () => {
   const { app } = createTestApp();
-  // Plage de 4 mois : affichée par mois (au-delà de 62 jours)
+  // 4 mois => affichage par mois (plus de 62 jours)
   const periode = 'periode=plage&dateDebut=2026-05-01&dateFin=2026-08-31';
 
-  it('affiche la page avec les choix de période et de type de graphique', async () => {
+  test('page with period + chart type controls', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/statistiques');
 
     expect(response.status).toBe(200);
@@ -96,15 +97,15 @@ describe('Écran « Statistiques »', () => {
     expect(response.text).toContain('data-donnees="/po/statistiques/donnees?');
   });
 
-  it('fournit les données du graphique en JSON', async () => {
+  test('JSON chart data', async () => {
     const response = await (await loginAs(app, 'po')).get(`/po/statistiques/donnees?${periode}`);
 
     expect(response.status).toBe(200);
     expect(response.body.labels).toEqual(['mai 2026', 'juin 2026', 'juil. 2026', 'août 2026']);
-    // Impayés : D0001 (250) + D0002 (45,50) + D0003 (120) en juin, D0004 (380) en juillet
+    // D0001 (250) + D0002 (45,50) + D0003 (120) en juin, D0004 (380) en juillet
     expect(response.body.unpaid).toEqual([0, 415.5, 380, 0]);
     expect(response.body.totals.unpaidCount).toBe(4);
-    // Camembert trié par montant décroissant
+    // camembert trié par montant desc
     expect(response.body.motifs.map((motif: { code: string }) => motif.code)).toEqual([
       '06',
       '02',
@@ -113,7 +114,7 @@ describe('Écran « Statistiques »', () => {
     ]);
   });
 
-  it('le client n’obtient que les statistiques de son entreprise (Epic 7)', async () => {
+  test('client gets only its company data', async () => {
     const response = await (
       await loginAs(app, 'client')
     ).get(`/client/statistiques/donnees?${periode}&siren=552100554`);
@@ -122,7 +123,7 @@ describe('Écran « Statistiques »', () => {
     expect(response.body.motifs).toHaveLength(1);
   });
 
-  it('refuse une plage de dates incomplète', async () => {
+  test('incomplete range -> 400', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/statistiques/donnees?periode=plage&dateDebut=2026-06-01');
@@ -130,7 +131,7 @@ describe('Écran « Statistiques »', () => {
     expect(response.status).toBe(400);
   });
 
-  it('exporte les graphiques en PDF avec titre et date d’extraction (US4)', async () => {
+  test('PDF export with title + date (US4)', async () => {
     const response = await (
       await loginAs(app, 'po')
     )
@@ -153,7 +154,7 @@ describe('Écran « Statistiques »', () => {
     expect(content).toContain('opération contestée par le débiteur');
   });
 
-  it('l’admin n’a pas accès aux statistiques', async () => {
+  test('admin has no access', async () => {
     const response = await (await loginAs(app, 'admin')).get('/po/statistiques');
 
     expect(response.headers.location).toBe('/admin');

@@ -3,13 +3,15 @@ import { companySubject, remisesReport } from '../src/services/export/reports';
 import { parseUnpaidFilters } from '../src/services/unpaidService';
 import { createTestApp, loginAs } from './helpers/testApp';
 
+// Tests ajoutés en corrections après la revue (23/11) : ANO-01, ANO-02, ANO-03.
+
 const dossiersInPage = (html: string) =>
   [...html.matchAll(/<span class="numero-remise">(D\d+)<\/span>/g)].map((match) => match[1]);
 
-describe('Epic 4 US5 : liste des impayés par motif', () => {
+describe('Epic 4 US5 : impayes par motif', () => {
   const { app } = createTestApp();
 
-  it('reprend les 8 motifs du backlog', () => {
+  test('the 8 motifs from the backlog', () => {
     expect(MOTIFS_IMPAYES.map((motif) => motif.code)).toEqual([
       '01',
       '02',
@@ -22,28 +24,28 @@ describe('Epic 4 US5 : liste des impayés par motif', () => {
     ]);
   });
 
-  it('lit le motif et refuse un code inconnu', () => {
+  test('parse motif, unknown code rejected', () => {
     expect(parseUnpaidFilters({ motifCode: '05' }).filters.motifCode).toBe('05');
     expect(parseUnpaidFilters({ motifCode: '99' }).errors).toEqual([
       "Le motif d'impayé est inconnu.",
     ]);
   });
 
-  it('propose le filtre « Motif » avec les 8 motifs', async () => {
+  test('motif filter with the 8 options', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes');
 
     expect(response.text).toContain('name="motifCode"');
     expect(response.text).toContain('08 — raison non communiquée, contactez la banque du client');
   });
 
-  it('liste les impayés d’un seul motif, sur tous les comptes, pour le PO', async () => {
+  test('unpaid list for one motif, all companies (PO)', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes?motifCode=02');
 
     expect(dossiersInPage(response.text)).toEqual(['D0001']);
     expect(response.text).toContain('value="02" selected');
   });
 
-  it('relie le camembert des statistiques à la liste des impayés de la période', async () => {
+  test('pie chart links to the unpaid list of the period', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/statistiques?periode=plage&dateDebut=2026-05-01&dateFin=2026-08-31');
@@ -53,7 +55,7 @@ describe('Epic 4 US5 : liste des impayés par motif', () => {
     );
   });
 
-  it('indique le motif dans le titre de l’export', async () => {
+  test('motif in the export title', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/impayes/export?format=csv&motifCode=06');
@@ -64,10 +66,10 @@ describe('Epic 4 US5 : liste des impayés par motif', () => {
   });
 });
 
-describe('Epic 5 US4 : SIREN dans le titre dès qu’une seule entreprise est concernée', () => {
+describe('Epic 5 US4 : SIREN in title when a single company', () => {
   const { app } = createTestApp();
 
-  it('utilise l’entreprise quand toutes les lignes ont le même SIREN', () => {
+  test('company when every row has the same SIREN', () => {
     const rows = [
       { siren: '456278556', raisonSociale: 'Dupont SARL' },
       { siren: '456278556', raisonSociale: 'Dupont SARL' },
@@ -81,7 +83,7 @@ describe('Epic 5 US4 : SIREN dans le titre dès qu’une seule entreprise est co
     );
   });
 
-  it('titre du rapport des remises filtré par raison sociale seulement', async () => {
+  test('remises title filtered by name only', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/remises/export?format=csv&raisonSociale=dupont');
@@ -91,7 +93,7 @@ describe('Epic 5 US4 : SIREN dans le titre dès qu’une seule entreprise est co
     );
   });
 
-  it('reste générique quand plusieurs entreprises correspondent', () => {
+  test('generic title when several companies match', () => {
     const remise = (siren: string, raisonSociale: string) => ({
       numero: `R${siren}`,
       siren,
@@ -108,16 +110,16 @@ describe('Epic 5 US4 : SIREN dans le titre dès qu’une seule entreprise est co
   });
 });
 
-describe('Export de la somme des impayés par SIREN', () => {
+describe('export de la synthese des impayes par SIREN', () => {
   const { app } = createTestApp();
 
-  it('propose l’export sur la synthèse du PO', async () => {
+  test('export button on the PO summary', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes');
 
     expect(response.text).toContain('action="/po/impayes/synthese/export"');
   });
 
-  it('exporte la synthèse avec titre, date et total', async () => {
+  test('summary export with title, date and total', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/impayes/synthese/export?format=csv&dateDebut=2026-06-01&dateFin=2026-06-30');
@@ -129,7 +131,7 @@ describe('Export de la somme des impayés par SIREN', () => {
     expect(response.text).toContain('Total;;3;-415,50');
   });
 
-  it('refuse cet export au client', async () => {
+  test('client refused', async () => {
     const response = await (
       await loginAs(app, 'client')
     ).get('/client/impayes/synthese/export?format=csv');

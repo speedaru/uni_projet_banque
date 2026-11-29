@@ -1,12 +1,12 @@
 import { amountBracket, parseUnpaidFilters, parseUnpaidSort } from '../src/services/unpaidService';
 import { createTestApp, loginAs } from './helpers/testApp';
 
-// N° de dossier des impayés affichés, dans l'ordre
+// numéros de dossier affichés, dans l'ordre
 const dossiersInPage = (html: string) =>
   [...html.matchAll(/<span class="numero-remise">(D\d+)<\/span>/g)].map((match) => match[1]);
 
 describe('unpaidService', () => {
-  it('lit les critères, dont le N° de dossier', () => {
+  test('parse filters incl. numero de dossier', () => {
     expect(
       parseUnpaidFilters({ siren: '552 100 554', numeroDossier: ' D0001 ', dateFin: '2026-06-30' }),
     ).toEqual({
@@ -15,13 +15,13 @@ describe('unpaidService', () => {
     });
   });
 
-  it('refuse une période inversée', () => {
+  test('inverted period -> 1 error', () => {
     expect(
       parseUnpaidFilters({ dateDebut: '2026-07-01', dateFin: '2026-06-01' }).errors,
     ).toHaveLength(1);
   });
 
-  it('trie par date de remise décroissante par défaut', () => {
+  test('default sort = date desc', () => {
     expect(parseUnpaidSort({})).toEqual({ key: 'date', order: 'desc' });
     expect(parseUnpaidSort({ tri: 'montant', ordre: 'desc' })).toEqual({
       key: 'montant',
@@ -29,7 +29,7 @@ describe('unpaidService', () => {
     });
   });
 
-  it('classe les montants par tranche de 100 € (US4)', () => {
+  test('amount brackets of 100 EUR (US4)', () => {
     expect(amountBracket(-45.5)).toBe(0);
     expect(amountBracket(-120)).toBe(1);
     expect(amountBracket(-250)).toBe(2);
@@ -38,10 +38,10 @@ describe('unpaidService', () => {
   });
 });
 
-describe('Écran « Recherche des impayés »', () => {
+describe('ecran recherche des impayes', () => {
   const { app } = createTestApp();
 
-  it('le PO voit tous les impayés, les plus récents d’abord', async () => {
+  test('PO sees all unpaid, newest first', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes');
 
     expect(response.status).toBe(200);
@@ -50,7 +50,7 @@ describe('Écran « Recherche des impayés »', () => {
     expect(response.text).toContain('opération contestée par le débiteur');
   });
 
-  it('trie par montant croissant puis décroissant (US2)', async () => {
+  test('sort by amount asc then desc (US2)', async () => {
     const agent = await loginAs(app, 'po');
 
     const asc = await agent.get('/po/impayes?tri=montant&ordre=asc');
@@ -60,7 +60,7 @@ describe('Écran « Recherche des impayés »', () => {
     expect(dossiersInPage(desc.text)).toEqual(['D0004', 'D0001', 'D0003', 'D0002']);
   });
 
-  it('filtre par période et par N° de dossier', async () => {
+  test('filter period + dossier', async () => {
     const agent = await loginAs(app, 'po');
 
     const period = await agent.get('/po/impayes?dateDebut=2026-06-02&dateFin=2026-06-10');
@@ -70,7 +70,7 @@ describe('Écran « Recherche des impayés »', () => {
     expect(dossiersInPage(dossier.text)).toEqual(['D0003']);
   });
 
-  it('affiche au PO la somme des impayés par SIREN, triée par SIREN (US3)', async () => {
+  test('summary by SIREN for PO, sorted (US3)', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes');
     const summary = response.text.split('Somme des impayés par N° SIREN')[1].split('</table>')[0];
 
@@ -82,14 +82,14 @@ describe('Écran « Recherche des impayés »', () => {
     expect(summary).toContain('-295,50');
   });
 
-  it('colore chaque ligne selon sa tranche de montant (US4)', async () => {
+  test('row color depends on amount bracket (US4)', async () => {
     const response = await (await loginAs(app, 'po')).get('/po/impayes');
 
     expect(response.text).toContain('<tr class="tranche-3">');
     expect(response.text).toContain('<tr class="tranche-0">');
   });
 
-  it('le client ne voit que ses impayés et pas la somme par SIREN', async () => {
+  test('client only sees own unpaid and no summary', async () => {
     const response = await (
       await loginAs(app, 'client')
     ).get('/client/impayes?siren=552100554&raisonSociale=Garage');
@@ -99,7 +99,7 @@ describe('Écran « Recherche des impayés »', () => {
     expect(response.text).not.toContain('Somme des impayés par N° SIREN');
   });
 
-  it('exporte les impayés en CSV avec titre et date d’extraction', async () => {
+  test('CSV export has title and extraction date', async () => {
     const response = await (
       await loginAs(app, 'po')
     ).get('/po/impayes/export?format=csv&siren=552100554');
@@ -113,7 +113,7 @@ describe('Écran « Recherche des impayés »', () => {
     expect(response.text).toContain('Total;;;;;;EUR;-295,50;2 impayé(s)');
   });
 
-  it('l’admin n’a pas accès aux impayés', async () => {
+  test('admin has no access', async () => {
     const response = await (await loginAs(app, 'admin')).get('/client/impayes');
 
     expect(response.headers.location).toBe('/admin');
