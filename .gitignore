@@ -31,3 +31,8 @@ Thumbs.db
 .cache/
 
 /src/generated/prisma
+
+# Claude Code (traces locales)
+.claude/
+CLAUDE.md
+docs/claude_session.txt
