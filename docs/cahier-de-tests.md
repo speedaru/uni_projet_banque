@@ -163,7 +163,7 @@ Exemple de titre obtenu : « LISTE DES REMISES DE L'ENTREPRISE DUPONT SARL N° S
 
 ### S8 — Préparation à la mise en production
 
-Préconditions : application compilée (`npm run build`), base temporaire supprimée après le test. Le HTTPS est **simulé** par l'en-tête que transmettrait Nginx : ce scénario ne remplace pas un test sur le serveur.
+Préconditions : application compilée (`npm run build`), base temporaire supprimée après le test. Le HTTPS est **simulé** par l'en-tête que transmettrait le reverse proxy : ce scénario ne remplace pas un test sur le serveur (voir S9 pour le test réel).
 
 | ID        | Mode | Étapes                                             | Résultat attendu                     | Résultat obtenu                             | Statut |
 | --------- | ---- | -------------------------------------------------- | ------------------------------------ | ------------------------------------------- | ------ |
@@ -249,5 +249,5 @@ Exécutés par les membres de l'équipe après la campagne C5, sur les points no
 ## 7. Hors périmètre de la campagne
 
 - **Déploiement HTTPS avec nom de domaine** : réalisé le 30/11, après la campagne C5 (voir S9). Reste le test manuel CT-M-08.
-- **Multi-devises** : décidé le 26/11 en revue de code, pas implémenté ; tout le jeu de données est en euros.
+- **Multi-devises** : implémenté (totaux, filtres, exports, seed) et couvert par les tests unitaires et d'intégration ; le jeu de données contient aussi des remises en USD et GBP. Ces cas ne font pas partie de la campagne C5, qui a été jouée avant cette évolution.
 - **Charge, performance et audit de sécurité** : non testés.
