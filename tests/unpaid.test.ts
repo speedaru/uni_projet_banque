@@ -8,9 +8,19 @@ const dossiersInPage = (html: string) =>
 describe('unpaidService', () => {
   test('parse filters incl. numero de dossier', () => {
     expect(
-      parseUnpaidFilters({ siren: '552 100 554', numeroDossier: ' D0001 ', dateFin: '2026-06-30' }),
+      parseUnpaidFilters({
+        siren: '552 100 554',
+        numeroDossier: ' D0001 ',
+        dateDebut: '2026-06-01',
+        dateFin: '2026-06-30',
+      }),
     ).toEqual({
-      filters: { siren: '552100554', numeroDossier: 'D0001', dateFin: '2026-06-30' },
+      filters: {
+        siren: '552100554',
+        numeroDossier: 'D0001',
+        dateDebut: '2026-06-01',
+        dateFin: '2026-06-30',
+      },
       errors: [],
     });
   });

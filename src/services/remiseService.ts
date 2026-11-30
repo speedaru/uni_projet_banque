@@ -1,5 +1,5 @@
 import type { Pagination, RemiseFilters } from './remiseRepository';
-import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readPeriod, readSiren, text } from './searchCriteria';
 import { withoutEmpty } from './treasuryService';
 
 // Choix proposés pour le nombre de lignes par page (Epic 2, US1)
@@ -14,15 +14,10 @@ export function parseRemiseFilters(query: Query): { filters: RemiseFilters; erro
   const filters: RemiseFilters = {
     siren: readSiren(query.siren, errors),
     raisonSociale: text(query.raisonSociale) || undefined,
-    dateDebut: readIsoDate(query.dateDebut, 'La date de début', errors),
-    dateFin: readIsoDate(query.dateFin, 'La date de fin', errors),
+    ...readPeriod(query, errors),
     numero: text(query.numero) || undefined,
     devise: readDevise(query.devise, errors),
   };
-
-  if (filters.dateDebut && filters.dateFin && filters.dateDebut > filters.dateFin) {
-    errors.push('La date de début doit être antérieure ou égale à la date de fin.');
-  }
 
   return { filters: withoutEmpty(filters), errors };
 }

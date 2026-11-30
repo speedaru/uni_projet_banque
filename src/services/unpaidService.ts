@@ -1,5 +1,5 @@
 import { motifLabel } from '../lib/motifs';
-import { Query, readDevise, readIsoDate, readSiren, text } from './searchCriteria';
+import { Query, readDevise, readPeriod, readSiren, text } from './searchCriteria';
 import { withoutEmpty } from './treasuryService';
 import type { UnpaidFilters, UnpaidSort } from './unpaidRepository';
 
@@ -9,8 +9,7 @@ export function parseUnpaidFilters(query: Query): { filters: UnpaidFilters; erro
   const filters: UnpaidFilters = {
     siren: readSiren(query.siren, errors),
     raisonSociale: text(query.raisonSociale) || undefined,
-    dateDebut: readIsoDate(query.dateDebut, 'La date de début', errors),
-    dateFin: readIsoDate(query.dateFin, 'La date de fin', errors),
+    ...readPeriod(query, errors),
     numeroDossier: text(query.numeroDossier) || undefined,
     motifCode: text(query.motifCode) || undefined,
     devise: readDevise(query.devise, errors),
@@ -18,9 +17,6 @@ export function parseUnpaidFilters(query: Query): { filters: UnpaidFilters; erro
 
   if (filters.motifCode && !motifLabel(filters.motifCode)) {
     errors.push("Le motif d'impayé est inconnu.");
-  }
-  if (filters.dateDebut && filters.dateFin && filters.dateDebut > filters.dateFin) {
-    errors.push('La date de début doit être antérieure ou égale à la date de fin.');
   }
 
   return { filters: withoutEmpty(filters), errors };

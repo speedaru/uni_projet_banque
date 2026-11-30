@@ -8,6 +8,7 @@ import bcrypt from 'bcrypt';
 
 import { PrismaClient } from '../src/generated/prisma/client';
 import { MOTIFS_IMPAYES } from '../src/lib/motifs';
+import { tirerMotif } from './motifTirage';
 import { resolveSeedMode } from './seedMode';
 
 const prisma = new PrismaClient({
@@ -138,7 +139,7 @@ async function seedBusinessData() {
             ? {
                 create: {
                   numeroDossier: `D${String(dossierCounter++).padStart(4, '0')}`,
-                  motifCode: pick(motifs).code,
+                  motifCode: tirerMotif(random()),
                 },
               }
             : undefined,

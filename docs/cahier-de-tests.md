@@ -193,7 +193,7 @@ Non vérifié : le retour de l'application après un redémarrage complet du ser
 
 ## 4. Tests automatisés (Jest / Supertest)
 
-Commande : `npm test`. Résultat du 30/11/2026 : **13 suites et 167 tests réussis**.
+Commande : `npm test`. Résultat du 30/11/2026 : **14 suites et 184 tests réussis**.
 
 Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi ses évolutions (voir l'historique Git).
 
@@ -212,8 +212,9 @@ Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi
 | `finitions.test.ts`           | 9     | Blocage de connexion, pages d'erreur, accueil, évolution de trésorerie |
 | `app.test.ts`                 | 1     | Page d'accueil                                                         |
 | `seed.test.ts`                | 5     | Garde-fous du jeu de données (production, option mal saisie)           |
+| `retours.test.ts`             | 17    | Période complète, « Date remise », accès à une page, motifs fictifs    |
 
-Couverture (`npx jest --coverage`) : 87 % des instructions, 72 % des branches, 80 % des fonctions, 88 % des lignes.
+Couverture (`npx jest --coverage`) : 88 % des instructions, 72 % des branches, 82 % des fonctions, 89 % des lignes.
 
 **Limite connue** : les 5 dépôts Prisma (accès à la base) ne sont couverts qu'entre 16 % et 31 % des instructions, car les tests unitaires utilisent des dépôts en mémoire.
 

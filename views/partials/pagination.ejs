@@ -1,0 +1,21 @@
+<%# Pagination : page précédente / suivante et accès direct à un numéro de page %>
+<nav class="pagination" aria-label="Pagination">
+  <% if (pagination.page > 1) { %>
+  <a class="bouton bouton-secondaire bouton-petit" href="<%= pageUrl(pagination.page - 1) %>">← Précédente</a>
+  <% } %>
+  <span>Page <strong><%= pagination.page %></strong> sur <%= totalPages %></span>
+  <% if (pagination.page < totalPages) { %>
+  <a class="bouton bouton-secondaire bouton-petit" href="<%= pageUrl(pagination.page + 1) %>">Suivante →</a>
+  <% } %>
+  <form method="get" class="pagination-saut">
+    <%# Les critères, le tri et le nombre de lignes sont conservés %>
+    <% for (const [name, value] of new URLSearchParams(pageUrl(1))) { %>
+    <% if (name !== 'page') { %>
+    <input type="hidden" name="<%= name %>" value="<%= value %>" />
+    <% } %>
+    <% } %>
+    <label for="aller-page">Aller à la page</label>
+    <input id="aller-page" name="page" type="number" min="1" max="<%= totalPages %>" required />
+    <button type="submit" class="bouton bouton-secondaire bouton-petit">Aller</button>
+  </form>
+</nav>

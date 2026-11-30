@@ -670,6 +670,26 @@
   gap: 1rem;
   margin-top: 1.25rem;
   color: var(--texte-secondaire);
+  flex-wrap: wrap;
+}
+.pagination-saut {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pagination-saut input[type='number'] {
+  width: 5.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+.pagination-saut input[type='number']:focus {
+  border-color: var(--primaire);
+  outline: none;
+  box-shadow: var(--focus);
 }
 .grille-admin {
   display: grid;

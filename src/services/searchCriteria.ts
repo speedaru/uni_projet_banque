@@ -31,6 +31,23 @@ export function readIsoDate(value: unknown, label: string, errors: string[]): st
   return date;
 }
 
+// Période de recherche : les deux dates ou aucune, la première avant la seconde
+export function readPeriod(query: Query, errors: string[]) {
+  const previousErrors = errors.length;
+  const dateDebut = readIsoDate(query.dateDebut, 'La date de début', errors);
+  const dateFin = readIsoDate(query.dateFin, 'La date de fin', errors);
+
+  // Une date mal saisie a déjà son message : pas de second reproche
+  if (errors.length === previousErrors) {
+    if (Boolean(dateDebut) !== Boolean(dateFin)) {
+      errors.push('Indiquez à la fois la date de début et la date de fin.');
+    } else if (dateDebut && dateFin && dateDebut > dateFin) {
+      errors.push('La date de début doit être antérieure ou égale à la date de fin.');
+    }
+  }
+  return { dateDebut, dateFin };
+}
+
 // Devises gérées par l'application (voir le seed). Absente = toutes les devises.
 export const DEVISES = ['EUR', 'USD', 'GBP'];
 

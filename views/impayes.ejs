@@ -222,15 +222,7 @@
   </div>
 
   <% if (totalPages > 1) { %>
-  <nav class="pagination" aria-label="Pagination">
-    <% if (pagination.page > 1) { %>
-    <a class="bouton bouton-secondaire bouton-petit" href="<%= pageUrl(pagination.page - 1) %>">← Précédente</a>
-    <% } %>
-    <span>Page <strong><%= pagination.page %></strong> sur <%= totalPages %></span>
-    <% if (pagination.page < totalPages) { %>
-    <a class="bouton bouton-secondaire bouton-petit" href="<%= pageUrl(pagination.page + 1) %>">Suivante →</a>
-    <% } %>
-  </nav>
+  <%- include('partials/pagination') %>
   <% } %>
   <% } %>
 </section>

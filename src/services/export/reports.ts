@@ -76,14 +76,9 @@ export function treasuryReport(filters: TreasuryFilters, rows: TreasuryRow[], no
 }
 
 function periodLabel({ dateDebut, dateFin }: { dateDebut?: string; dateFin?: string }): string {
+  // La recherche impose les deux dates ou aucune (voir readPeriod)
   if (dateDebut && dateFin) {
     return ` du ${formatIsoDate(dateDebut)} au ${formatIsoDate(dateFin)}`;
-  }
-  if (dateDebut) {
-    return ` à partir du ${formatIsoDate(dateDebut)}`;
-  }
-  if (dateFin) {
-    return ` jusqu'au ${formatIsoDate(dateFin)}`;
   }
   return '';
 }
@@ -106,7 +101,7 @@ export function remisesReport(filters: RemiseFilters, rows: RemiseRow[], now = n
       { label: 'N° SIREN' },
       { label: 'Raison sociale' },
       { label: 'N° remise' },
-      { label: 'Date traitement' },
+      { label: 'Date remise' },
       { label: 'Nbre transactions', type: 'integer' },
       { label: 'Devise' },
       { label: 'Montant total', type: 'amount' },
