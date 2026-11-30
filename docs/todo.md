@@ -91,7 +91,7 @@ que les 3 requêtes les plus complexes sont des `$queryRaw` écrites à la main.
       pagination, et surtout le **filtrage par SIREN du client** sur des données réelles
 - [x] Séparer les commandes : `npm test` (rapide, sans base) et `npm run test:integration`
 
-**Pour qui** : Nasser (connaît le mieux le code métier). **Estimation** : ~2 jours.
+**Pour qui** : Nassim (connaît le mieux le code métier). **Estimation** : ~2 jours.
 
 ### 2.3 Découper `public/css/style.css` — _revue §6.6_
 

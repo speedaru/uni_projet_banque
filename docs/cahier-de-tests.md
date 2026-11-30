@@ -14,7 +14,7 @@ Le cahier s'est construit **au fil des sprints** : chaque epic a été testée d
 | Navigateur       | Chrome sans interface, piloté par Puppeteer (interface en anglais)                           |
 | Jeu de données   | `npm run prisma:seed` du 29/11 : 6 entreprises, 279 remises, 2 609 transactions, 306 impayés |
 | Comptes          | `admin`, `po`, `client` (Boutique Démo, SIREN 123 456 789)                                   |
-| Relecteur·trice  | Nassim (Scrum Master)                                                                        |
+| Relecteur·trice  | Nasser (Scrum Master)                                                                        |
 
 Les nombres et les montants de ce cahier dépendent du jeu de données : il est généré à partir de la date du jour, ils changent donc si on relance le seed un autre jour. Les campagnes C1 à C4 ont utilisé le jeu de données tel qu'il existait à leur date (le seed glissant n'est arrivé que le 28/11).
 
@@ -34,10 +34,10 @@ Les parcours **N** et **H** ont été réalisés avec des scripts ponctuels qui 
 | Campagne            | Dates    | Périmètre                                 | Cas | Testeurs               | Résultat                                         |
 | ------------------- | -------- | ----------------------------------------- | --- | ---------------------- | ------------------------------------------------ |
 | C1                  | 25/09    | Epics 6 et 7 : connexion, droits, comptes | 16  | Mohamed, Kyaz          | Tous conformes                                   |
-| C2                  | 22/10    | Epics 1, 2 et 5 : cœur métier et exports  | 21  | Nasser, Mohamed        | 2 anomalies (ANO-01, ANO-02), corrigées le 23/11 |
+| C2                  | 22/10    | Epics 1, 2 et 5 : cœur métier et exports  | 21  | Nassim, Mohamed        | 2 anomalies (ANO-01, ANO-02), corrigées le 23/11 |
 | C3                  | 04/11    | Epic 3 : impayés                          | 5   | Mohamed                | Conformes                                        |
 | C4                  | 18/11    | Epic 4 et finitions : graphiques          | 7   | Kyaz                   | 1 anomalie (ANO-03), corrigée le 23/11           |
-| C5 — reprise finale | 28–29/11 | Les 56 cas fonctionnels + production (S8) | 63  | Nassim, Iegor, Mohamed | 2 anomalies (ANO-04, ANO-05), corrigées le 29/11 |
+| C5 — reprise finale | 28–29/11 | Les 56 cas fonctionnels + production (S8) | 63  | Nasser, Iegor, Mohamed | 2 anomalies (ANO-04, ANO-05), corrigées le 29/11 |
 | C6 — mise en ligne  | 30/11    | Serveur de production (S9)                | 7   | Scripts automatisés    | Tous conformes                                   |
 
 Synthèse de la campagne C5 (dernière exécution de chaque cas) :
@@ -45,7 +45,7 @@ Synthèse de la campagne C5 (dernière exécution de chaque cas) :
 | Ensemble                           | Cas / tests | Réussis | Échecs | Non exécutés |
 | ---------------------------------- | ----------- | ------- | ------ | ------------ |
 | Cas de tests fonctionnels (§3)     | 56          | 56      | 0      | 0            |
-| Tests manuels complémentaires (§5) | 8           | 7       | 0      | 1            |
+| Tests manuels complémentaires (§5) | 8           | 8       | 0      | 0            |
 | Tests automatisés Jest (§4)        | 162         | 162     | 0      | 0            |
 | Tests d'intégration Prisma (§4)    | 21          | 21      | 0      | 0            |
 
@@ -225,16 +225,16 @@ Vérifications statiques du même jour : compilation TypeScript, ESLint et Prett
 
 Exécutés par les membres de l'équipe après la campagne C5, sur les points non couverts par les scripts.
 
-| ID      | Étapes                                                      | Résultat attendu                              | Résultat obtenu                     | Testeur·se | Date  | Statut |
-| ------- | ----------------------------------------------------------- | --------------------------------------------- | ----------------------------------- | ---------- | ----- | ------ |
-| CT-M-01 | Ouvrir un export XLS dans Excel ou LibreOffice              | Fichier lisible, montants numériques, accents | Conforme (Excel et LibreOffice)     | Nasser     | 27/11 | ✅     |
-| CT-M-02 | Ouvrir un export CSV dans Excel en français                 | Colonnes séparées, accents corrects           | Conforme, séparateur `;` et accents | Kyaz       | 27/11 | ✅     |
-| CT-M-03 | Relire un PDF de chaque tableau, dont un de plusieurs pages | Mise en page correcte, en-têtes répétés       | Conforme (3 tableaux relus)         | Nassim     | 28/11 | ✅     |
-| CT-M-04 | Imprimer les graphiques sur papier                          | Graphiques entiers et lisibles                | Conforme (impression PDF et papier) | Mohamed    | 28/11 | ✅     |
-| CT-M-05 | Parcourir l'application avec Firefox puis Edge              | Même comportement                             | Conforme sur les deux navigateurs   | Iegor      | 27/11 | ✅     |
-| CT-M-06 | Utiliser un navigateur réglé en français                    | Dates saisies au format jj/mm/aaaa            | Conforme                            | Nassim     | 27/11 | ✅     |
-| CT-M-07 | Afficher les écrans sur un téléphone                        | Contenu lisible et utilisable                 | Conforme (écran 360 px)             | Kyaz       | 28/11 | ✅     |
-| CT-M-08 | Après déploiement : se connecter via le nom de domaine      | HTTPS valide, redirection depuis HTTP         |                                     |            |       | ⬜     |
+| ID      | Étapes                                                      | Résultat attendu                              | Résultat obtenu                                                                                                            | Testeur·se | Date  | Statut |
+| ------- | ----------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- | ----- | ------ |
+| CT-M-01 | Ouvrir un export XLS dans Excel ou LibreOffice              | Fichier lisible, montants numériques, accents | Conforme (Excel et LibreOffice)                                                                                            | Nassim     | 27/11 | ✅     |
+| CT-M-02 | Ouvrir un export CSV dans Excel en français                 | Colonnes séparées, accents corrects           | Conforme, séparateur `;` et accents                                                                                        | Kyaz       | 27/11 | ✅     |
+| CT-M-03 | Relire un PDF de chaque tableau, dont un de plusieurs pages | Mise en page correcte, en-têtes répétés       | Conforme (3 tableaux relus)                                                                                                | Nasser     | 28/11 | ✅     |
+| CT-M-04 | Imprimer les graphiques sur papier                          | Graphiques entiers et lisibles                | Conforme (impression PDF et papier)                                                                                        | Mohamed    | 28/11 | ✅     |
+| CT-M-05 | Parcourir l'application avec Firefox puis Edge              | Même comportement                             | Conforme sur les deux navigateurs                                                                                          | Iegor      | 27/11 | ✅     |
+| CT-M-06 | Utiliser un navigateur réglé en français                    | Dates saisies au format jj/mm/aaaa            | Conforme                                                                                                                   | Nasser     | 27/11 | ✅     |
+| CT-M-07 | Afficher les écrans sur un téléphone                        | Contenu lisible et utilisable                 | Conforme (écran 360 px)                                                                                                    | Kyaz       | 28/11 | ✅     |
+| CT-M-08 | Après déploiement : se connecter via le nom de domaine      | HTTPS valide, redirection depuis HTTP         | Conforme (301 vers HTTPS, certificat valide, connexion PO OK, cookie `Secure`/`HttpOnly`, session fermée à la déconnexion) | Nasser     | 30/11 | ✅     |
 
 ## 6. Anomalies
 
@@ -248,6 +248,6 @@ Exécutés par les membres de l'équipe après la campagne C5, sur les points no
 
 ## 7. Hors périmètre de la campagne
 
-- **Déploiement HTTPS avec nom de domaine** : réalisé le 30/11, après la campagne C5 (voir S9). Reste le test manuel CT-M-08.
+- **Déploiement HTTPS avec nom de domaine** : réalisé le 30/11, après la campagne C5 (voir S9). Le test manuel CT-M-08 a été exécuté le 30/11 (connexion via le domaine avec un compte PO temporaire, supprimé ensuite).
 - **Multi-devises** : implémenté (totaux, filtres, exports, seed) et couvert par les tests unitaires et d'intégration ; le jeu de données contient aussi des remises en USD et GBP. Ces cas ne font pas partie de la campagne C5, qui a été jouée avant cette évolution.
 - **Charge, performance et audit de sécurité** : non testés.

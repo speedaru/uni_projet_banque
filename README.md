@@ -217,10 +217,10 @@ Pas de format imposé (pas de préfixe Epic/US obligatoire) — un message clair
 
 Équipe de 5 : 1 Scrum Master, 1 Technical Leader, 3 Développeurs/testeurs. Tout le monde participe au développement, aux tests et à la rédaction des livrables. Détail des rôles, des responsabilités et du planning par phase dans [`docs/equipe-et-planning.md`](docs/equipe-et-planning.md).
 
-| Rôle                        | Membre        |
-| --------------------------- | ------------- |
-| Technical Leader            | Iegor         |
-| Scrum Master                | Nassim        |
-| Développeur·se / testeur·se | Mohamed       |
-| Développeur·se / testeur·se | Kyaz          |
-| Développeur·se / testeur·se | Nasser CHEIKH |
+| Rôle                        | Membre  |
+| --------------------------- | ------- |
+| Technical Leader            | Iegor   |
+| Scrum Master                | Nasser  |
+| Développeur·se / testeur·se | Mohamed |
+| Développeur·se / testeur·se | Kyaz    |
+| Développeur·se / testeur·se | Nassim  |

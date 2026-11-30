@@ -1,6 +1,6 @@
 # Revue de fin de phase 3 — impayés (09/11/2026)
 
-Revue de l'Epic 3 avant merge. Iegor (TL), avec Nasser (auteur du code) et Mohamed (testeur du jour).
+Revue de l'Epic 3 avant merge. Iegor (TL), avec Nassim (auteur du code) et Mohamed (testeur du jour).
 Le but de cette revue est double : valider la recherche d'impayés et faire le point sur les deux
 anomalies d'export restées ouvertes depuis le 26/10.
 

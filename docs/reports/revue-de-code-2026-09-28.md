@@ -1,7 +1,7 @@
 # Revue de code — fin de phase 1 (28/09/2026)
 
 Revue de la branche `main` au commit `6ab0f1a`, en clôture de la phase 1 (Epics 6 et 7).
-Relue par Iegor (TL) avec Nassim (SM), en présence de Mohamed, Kyaz et Nasser.
+Relue par Iegor (TL) avec Nasser (SM), en présence de Mohamed, Kyaz et Nassim.
 
 ## Ce qui a été regardé
 
@@ -44,6 +44,6 @@ test (anonyme, admin, PO, client) sont couverts.
 
 - [ ] Mohamed : vues client (pas encore commencées)
 - [ ] Kyaz : uniformiser l'échappement dans les vues admin
-- [ ] Nasser : premier jet du schéma Prisma des remises et impayés
+- [ ] Nassim : premier jet du schéma Prisma des remises et impayés
 
 _Revue faite le 28/09 en fin d'après-midi, merge dans la soirée._

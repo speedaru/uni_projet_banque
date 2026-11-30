@@ -32,43 +32,43 @@ user story est rattachée à son epic, à un responsable et à son statut réel.
 | US5   | 2    | Nombre de lignes par page                         | Kyaz           | S2     |
 | US6   | 2    | Montant négatif en rouge                          | Kyaz           | S2     |
 | US7   | 2    | Recherche par numéro de remise                    | Kyaz           | S2     |
-| US1-5 | 5    | Exports XLS, CSV et PDF des tableaux              | Nasser         | S2     |
-| US1   | 3    | Recherche des impayés par période                 | Nasser         | S3     |
-| US2   | 3    | Tri par montant                                   | Nasser         | S3     |
-| US3   | 3    | Somme des impayés par SIREN (PO)                  | Nasser         | S3     |
-| US4   | 3    | Couleurs par tranche de 100 €                     | Nasser         | S3     |
-| US1   | 4    | Histogramme et courbe                             | Nasser         | S4     |
-| US2   | 4    | Comparaison au chiffre d'affaires                 | Nasser         | S4     |
-| US3   | 4    | Camembert par motif                               | Nasser         | S4     |
-| US4   | 4    | Impression et export PDF des graphiques           | Nasser         | S4     |
-| US5   | 4    | Liste des impayés par motif                       | Nasser         | S4     |
+| US1-5 | 5    | Exports XLS, CSV et PDF des tableaux              | Nassim         | S2     |
+| US1   | 3    | Recherche des impayés par période                 | Nassim         | S3     |
+| US2   | 3    | Tri par montant                                   | Nassim         | S3     |
+| US3   | 3    | Somme des impayés par SIREN (PO)                  | Nassim         | S3     |
+| US4   | 3    | Couleurs par tranche de 100 €                     | Nassim         | S3     |
+| US1   | 4    | Histogramme et courbe                             | Nassim         | S4     |
+| US2   | 4    | Comparaison au chiffre d'affaires                 | Nassim         | S4     |
+| US3   | 4    | Camembert par motif                               | Nassim         | S4     |
+| US4   | 4    | Impression et export PDF des graphiques           | Nassim         | S4     |
+| US5   | 4    | Liste des impayés par motif                       | Nassim         | S4     |
 | —     | 7    | Création / suppression de comptes clients         | Kyaz           | S1-S2  |
-| —     | 3    | Ajout des filtres « motif » et export de synthèse | Nasser         | S4     |
+| —     | 3    | Ajout des filtres « motif » et export de synthèse | Nassim         | S4     |
 | —     | —    | MCD Looping                                       | Iegor          | S3-S4  |
 | —     | —    | Revue de code et corrections                      | Iegor, Mohamed | S5     |
-| —     | —    | Cahier de tests et campagne C5                    | Nassim         | S5     |
+| —     | —    | Cahier de tests et campagne C5                    | Nasser         | S5     |
 
 ## Terminé (intégration, 29/11)
 
 | ID    | Tâche                                        | Porteur | Relecteur |
 | ----- | -------------------------------------------- | ------- | --------- |
-| T-2.1 | Multi-devises (totaux, filtres, seed, tests) | Nasser  | Iegor     |
-| T-2.2 | Tests d'intégration des dépôts Prisma        | Nasser  | Iegor     |
+| T-2.1 | Multi-devises (totaux, filtres, seed, tests) | Nassim  | Iegor     |
+| T-2.2 | Tests d'intégration des dépôts Prisma        | Nassim  | Iegor     |
 | T-2.3 | Découpage de la feuille de style             | Kyaz    | Iegor     |
-| T-2.4 | Paragraphe sécurité du dossier               | Iegor   | Nassim    |
-| T-1.2 | Procédure et script de comptes de production | Iegor   | Nassim    |
+| T-2.4 | Paragraphe sécurité du dossier               | Iegor   | Nasser    |
+| T-1.2 | Procédure et script de comptes de production | Iegor   | Nasser    |
 | T-1.1 | Déploiement HTTPS + nom de domaine (30/11)   | Iegor   | à relire  |
+| —     | Scénario manuel CT-M-08 exécuté (30/11)      | Nasser  | —         |
 
 ## À faire
 
-| Tâche                                              | Porteur | Échéance |
-| -------------------------------------------------- | ------- | -------- |
-| Dossier de conception technique détaillée          | Iegor   | 12/12    |
-| Manuel utilisateur (vidéo)                         | Mohamed | 12/12    |
-| PowerPoint de bilan                                | Nassim  | 30/11    |
-| Redémarrage complet du serveur à vérifier          | Iegor   | 15/12    |
-| Comptes réels de production                        | Iegor   | 15/12    |
-| Scénario manuel CT-M-08 (connexion via le domaine) | Nassim  | 15/12    |
+| Tâche                                     | Porteur | Échéance |
+| ----------------------------------------- | ------- | -------- |
+| Dossier de conception technique détaillée | Iegor   | 12/12    |
+| Manuel utilisateur (vidéo)                | Mohamed | 12/12    |
+| PowerPoint de bilan                       | Nasser  | 30/11    |
+| Redémarrage complet du serveur à vérifier | Iegor   | 15/12    |
+| Comptes réels de production               | Iegor   | 15/12    |
 
 ## En cours
 

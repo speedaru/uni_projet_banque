@@ -6,13 +6,13 @@ Ce document complète [`scope-and-stack.fr.md`](scope-and-stack.fr.md) (quoi con
 
 Le sujet impose 5 personnes maximum, avec ces rôles (jeu de rôles — **tout le monde développe et teste, quel que soit son rôle**). Rôles confirmés lors du point de lancement du 12/09 :
 
-| Rôle                        | Membre            | Identité Git                           |
-| --------------------------- | ----------------- | -------------------------------------- |
-| Technical Leader            | **Iegor**         | `speedaru` — esn4fre@gmail.com         |
-| Scrum Master                | **Nassim**        | nassim.monetique@gmail.com             |
-| Développeur·se / testeur·se | **Mohamed**       | mohamed.monetique@gmail.com            |
-| Développeur·se / testeur·se | **Kyaz**          | kyaz.monetique@gmail.com               |
-| Développeur·se / testeur·se | **Nasser CHEIKH** | `floxi9314` — cheikhnasser93@gmail.com |
+| Rôle                        | Membre      | Identité Git                           |
+| --------------------------- | ----------- | -------------------------------------- |
+| Technical Leader            | **Iegor**   | `speedaru` — esn4fre@gmail.com         |
+| Scrum Master                | **Nasser**  | `floxi9314` — cheikhnasser93@gmail.com |
+| Développeur·se / testeur·se | **Mohamed** | mohamed.monetique@gmail.com            |
+| Développeur·se / testeur·se | **Kyaz**    | kyaz.monetique@gmail.com               |
+| Développeur·se / testeur·se | **Nassim**  | nassim.monetique@gmail.com             |
 
 Chacun configure son identité Git une fois pour toutes (`git config user.name "Prénom Nom"` et `git config user.email "…"`) : l'historique des commits est la principale preuve de « qui a fait quoi » pour la soutenance.
 

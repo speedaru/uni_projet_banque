@@ -1,7 +1,7 @@
 # Revue de fin de phase 4 — graphiques et corrections (23/11/2026)
 
 Revue de l'Epic 4 et de la PR « Corrections backlog ». Mohamed (testeur) et Iegor (TL), avec Kyaz
-sur la partie front. Nasser est passé sur les tests et la relecture.
+sur la partie front. Nassim est passé sur les tests et la relecture.
 
 ## Ce qui est livré
 

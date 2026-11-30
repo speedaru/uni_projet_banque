@@ -1,8 +1,8 @@
 # Revue de fin de phase 2 — cœur métier (26/10/2026)
 
 Fin de phase 2. On relit ce qui est parti en prod interne cette semaine : Epics 1 (trésorerie),
-2 (remises) et 5 (exports). Relecture croisée : Nassim (SM) et Iegor (TL), code de Mohamed, Kyaz et
-Nasser.
+2 (remises) et 5 (exports). Relecture croisée : Nasser (SM) et Iegor (TL), code de Mohamed, Kyaz et
+Nassim.
 
 ## Résumé de la phase
 
@@ -16,7 +16,7 @@ problèmes, tous les deux sur les exports.
 
 | ID     | Cas                       | Description                                                                       | Qui / quand        |
 | ------ | ------------------------- | --------------------------------------------------------------------------------- | ------------------ |
-| ANO-01 | C2 le 22/10, cas CT-E5    | Export filtré sur un seul SIREN : l'entreprise et le SIREN disparaissent du titre | trouvé par Nasser  |
+| ANO-01 | C2 le 22/10, cas CT-E5    | Export filtré sur un seul SIREN : l'entreprise et le SIREN disparaissent du titre | trouvé par Nassim  |
 | ANO-02 | C2 le 22/10, cas CT-E3-04 | La somme des impayés par SIREN n'est pas exportable du tout (XLS, CSV, PDF)       | trouvé par Mohamed |
 
 Les deux sont corrigés partiellement en fin de phase (le titre reprend l'entreprise), mais on les
@@ -44,6 +44,6 @@ C'est planifié pour la passe de corrections du 23/11, pas maintenant.
 
 ## Pour la phase 3
 
-- [ ] Nasser : Epic 3 (recherche des impayés) et alignement des stats sur la table `Impaye`
+- [ ] Nassim : Epic 3 (recherche des impayés) et alignement des stats sur la table `Impaye`
 - [ ] Mohamed : filtres « motif » et export de la synthèse
 - [ ] Kyaz : compléter les tests des exports (titres avec SIREN, synthèse)

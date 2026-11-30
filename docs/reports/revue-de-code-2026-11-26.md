@@ -1,7 +1,7 @@
 # Revue de code complète — 26/11/2026
 
-Revue de `main` avant la soutenance, demandée par Nassim en début de phase 5. Code figé au 24/11
-(après la PR « Corrections backlog »). Relue en binôme Iegor / Mohamed, puis relecture de Nassim
+Revue de `main` avant la soutenance, demandée par Nasser en début de phase 5. Code figé au 24/11
+(après la PR « Corrections backlog »). Relue en binôme Iegor / Mohamed, puis relecture de Nasser
 sur la partie processus et livrables.
 
 > **Suites données (28/11)** : tout ce qui pouvait être corrigé en une passe l'a été (commit
@@ -131,9 +131,9 @@ condition de s'y mettre dès maintenant.
 
 - **Iegor** : durcir la session, déployer, trancher impayé/devise, débloquer les environnements
   (Node 24, `.gitattributes`, `prisma generate`), relire les PR.
-- **Nasser** : tests d'intégration des dépôts, seed relatif à la date du jour, nettoyage code mort
+- **Nassim** : tests d'intégration des dépôts, seed relatif à la date du jour, nettoyage code mort
   et couverture.
-- **Nassim** : planning à jour, tableau de backlog, cahier de tests, squelette du PowerPoint.
+- **Nasser** : planning à jour, tableau de backlog, cahier de tests, squelette du PowerPoint.
 - **Kyaz** : découpage du CSS, scénarios manuels des Epics 1 et 2, points de cohérence 9 et 10.
 - **Mohamed** : scénarios manuels des Epics 3, 4, 5 et 7 (cas négatifs), vérification réelle des
   exports, script de la vidéo.
@@ -141,9 +141,9 @@ condition de s'y mettre dès maintenant.
 
 ## 5 actions immédiates
 
-1. Seed relatif à la date du jour — Nasser
+1. Seed relatif à la date du jour — Nassim
 2. Durcir la session — Iegor
-3. Lancer le cahier de tests et la reprise complète — Nassim
+3. Lancer le cahier de tests et la reprise complète — Nasser
 4. Débloquer les environnements — Iegor
 5. Démarrer le déploiement (DNS + certificat) — Iegor
 
