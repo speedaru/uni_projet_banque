@@ -57,6 +57,7 @@ user story est rattachée à son epic, à un responsable et à son statut réel.
 | T-2.3 | Découpage de la feuille de style             | Kyaz    | Iegor     |
 | T-2.4 | Paragraphe sécurité du dossier               | Iegor   | Nassim    |
 | T-1.2 | Procédure et script de comptes de production | Iegor   | Nassim    |
+| T-1.1 | Déploiement HTTPS + nom de domaine (30/11)   | Iegor   | à relire  |
 
 ## À faire
 
@@ -65,7 +66,7 @@ user story est rattachée à son epic, à un responsable et à son statut réel.
 | Dossier de conception technique détaillée          | Iegor   | 12/12    |
 | Manuel utilisateur (vidéo)                         | Mohamed | 12/12    |
 | PowerPoint de bilan                                | Nassim  | 30/11    |
-| Déploiement HTTPS + nom de domaine                 | Iegor   | 15/12    |
+| Redémarrage complet du serveur à vérifier          | Iegor   | 15/12    |
 | Comptes réels de production                        | Iegor   | 15/12    |
 | Scénario manuel CT-M-08 (connexion via le domaine) | Nassim  | 15/12    |
 

@@ -17,14 +17,18 @@ et qui est le mieux placé pour la prendre. **Une tâche = une branche = une PR.
 **Pourquoi reporté** : demande un accès au serveur, un nom de domaine et des décisions
 d'infrastructure. C'est le livrable n°1 du sujet et le seul qui ne se rattrape pas en une soirée.
 
-- [ ] Choisir et acheter/pointer le **nom de domaine**, configurer le DNS vers le VPS
-- [ ] Installer PostgreSQL sur le VPS, créer la base et un utilisateur dédié (pas `postgres`)
-- [ ] Déployer l'application : `npm ci --omit=dev`, `npx prisma generate`, `npx prisma migrate deploy`, `npm run build`
-- [ ] Créer le `.env` de production : `DATABASE_URL`, `SESSION_SECRET` (aléatoire, 32 octets), `PORT`, **`NODE_ENV=production`**
-- [ ] PM2 : `ecosystem.config.js`, démarrage automatique au boot (`pm2 startup` + `pm2 save`)
-- [ ] Nginx en reverse proxy vers le port Node + HTTPS via Let's Encrypt (Certbot), redirection HTTP → HTTPS
-- [ ] Vérifier après déploiement : connexion OK, cookie de session marqué `Secure`, session conservée après `pm2 restart`
-- [ ] **Écrire la procédure** dans `docs/deploiement.md` + une section « Déploiement » dans le `README.md`
+**Fait le 30/11** — procédure et état du serveur dans [`deploiement.md`](deploiement.md).
+
+- [x] Choisir et pointer le **nom de domaine** (`portail-monetique.duckdns.org`)
+- [x] PostgreSQL : base et utilisateur dédié (pas `postgres`)
+- [x] Déployer l'application : `npm ci` (complet : la compilation a besoin des dépendances de
+      développement), `npx prisma generate`, `npx prisma migrate deploy`, `npm run build`
+- [x] Créer le `.env` de production : `DATABASE_URL`, `SESSION_SECRET` (aléatoire, 32 octets), `PORT`, **`NODE_ENV=production`**
+- [x] PM2 : `ecosystem.config.js`, démarrage automatique au boot (`pm2 startup` + `pm2 save`)
+- [x] Apache en reverse proxy (à la place de Nginx) + HTTPS via Let's Encrypt, redirection HTTP → HTTPS
+- [x] Vérifier après déploiement : connexion OK, cookie de session marqué `Secure`, session conservée après `pm2 restart`
+- [x] **Écrire la procédure** dans `docs/deploiement.md` + une section « Déploiement » dans le `README.md`
+- [ ] Vérifier le retour de l'application après un redémarrage complet du serveur
 
 > ⚠️ `NODE_ENV=production` n'est pas optionnel : c'est lui qui active le cookie `secure`, le
 > `trust proxy` et le stockage des sessions en base (voir §5 ci-dessous). Sans lui, l'application
@@ -40,6 +44,7 @@ d'infrastructure. C'est le livrable n°1 du sujet et le seul qui ne se rattrape 
       (script dédié ? `prisma studio` ? insertion manuelle ?)
 - [x] Définir les mots de passe réels (le seed de démo est désormais **bloqué** si `NODE_ENV=production`)
 - [x] Créer les comptes clients de démonstration à présenter au Product Owner
+- [ ] Créer ces comptes sur le serveur de production ([`production-comptes.md`](production-comptes.md))
 
 **Pour qui** : Technical Leader + Scrum Master. **Estimation** : 1 h.
 
@@ -132,7 +137,7 @@ proposé au §7 de la revue de code (déploiement et livrables dans la marge jus
 
 ## 4. Livrables du sujet (aucun commencé)
 
-- [ ] **Application en HTTPS avec nom de domaine** → §1.1
+- [x] **Application en HTTPS avec nom de domaine** → §1.1
 - [ ] **Dossier de conception technique détaillée** (modèle fourni dans `docs/`) : macro-planning,
       architecture, MCD/MPD depuis `prisma/schema.prisma`, description technique par fonction,
       règles de gestion (définition de l'impayé, suppression de compte, devises, sécurité)

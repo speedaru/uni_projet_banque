@@ -55,7 +55,7 @@ export function createApp({
     throw new Error('SESSION_SECRET est obligatoire en production (voir .env.example).');
   }
 
-  // Derrière le reverse proxy Nginx : sans cela Express ne voit que du HTTP en interne
+  // Derrière le reverse proxy (Apache) : sans cela Express ne voit que du HTTP en interne
   // et refuserait d'envoyer le cookie de session marqué « secure ».
   if (isProduction) {
     app.set('trust proxy', 1);

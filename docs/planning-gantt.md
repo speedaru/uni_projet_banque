@@ -54,7 +54,7 @@ gantt
 | MCD (Looping)                                | —             | 02/11 → 05/11        | Dates des fichiers `.loo`  |
 | Revue de code, corrections, TODO, MCD        | —             | 23/11 → 28/11        | Commits Git, revue de code |
 | Cahier de tests, correctifs avant soutenance | —             | 27/11 → 29/11        | Commits Git, cahier        |
-| Déploiement HTTPS                            | 10/11 → 23/11 | **Pas encore fait**  | —                          |
+| Déploiement HTTPS                            | 10/11 → 23/11 | 30/11 (en retard)    | Certificat, serveur        |
 | Dossier de conception                        | 10/11 → 23/11 | **Pas encore fait**  | —                          |
 | Vidéo du manuel utilisateur                  | Phase 5       | **Pas encore faite** | —                          |
 
@@ -63,7 +63,7 @@ Les dates « réalisé » sont des dates de commit : elles indiquent quand le tr
 ## Lecture rapide
 
 - **Dans les temps, avec de petits décalages** : chaque phase a démarré 1 à 3 jours après la date prévue et s'est terminée 1 à 2 jours avant ou après la fin prévue, absorbés dans la phase suivante. Les 7 epics restent livrés dans leur fenêtre.
-- **En retard** : le déploiement HTTPS et les livrables écrits (dossier de conception, vidéo), repoussés dans la marge entre la soutenance et le 15/12.
+- **En retard** : le déploiement HTTPS (fait le 30/11) et les livrables écrits (dossier de conception, vidéo), repoussés dans la marge entre la soutenance et le 15/12.
 
 ## Revues de fin de sprint
 

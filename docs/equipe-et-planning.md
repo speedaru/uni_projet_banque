@@ -97,7 +97,7 @@ Epic 4 (stretch, uniquement si le planning le permet — voir `scope-and-stack.f
 | Qui                    | Sur quoi                                                                                        |
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
 | 1 à 2 développeur·se·s | Epic 4 — Graphiques (histogramme/courbe, camembert par motif, export PDF) si le temps le permet |
-| Technical Leader       | Déploiement sur le VPS (Nginx, HTTPS via Let's Encrypt, PM2, nom de domaine)                    |
+| Technical Leader       | Déploiement sur le VPS (Apache, HTTPS via Let's Encrypt, PM2, nom de domaine)                   |
 | Scrum Master           | Finalise l'exécution du cahier de tests, avance la rédaction du dossier de conception           |
 
 **Si le planning est serré à ce stade, l'Epic 4 est la première chose qu'on coupe** (voir la règle de priorisation dans `scope-and-stack.fr.md` §3.3) — le temps se reporte sur la stabilisation et les livrables.

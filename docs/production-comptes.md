@@ -1,11 +1,12 @@
 # Comptes réels de production
 
 Procédure pour créer les comptes admin, Product Owner et clients de démonstration sur la base de
-production. À faire **après** les migrations (`npx prisma migrate deploy`) et **sans** lancer le
-seed, qui refuse de tourner quand `NODE_ENV=production`.
+production. À faire **après** les migrations (`npx prisma migrate deploy`). Le seed complet refuse
+de tourner quand `NODE_ENV=production` ; pour des données fictives sans compte, voir
+[`deploiement.md`](deploiement.md) §3.
 
-Le script cible la base de `DATABASE_URL`. Vérifiez donc bien le `.env` du serveur avant de le
-lancer, et pas votre `.env` local.
+Sur le serveur, la commande `banque-compte` lance le script avec le `.env` de production et demande
+le mot de passe sans l'afficher.
 
 ## 1. Qui crée quoi
 
@@ -20,21 +21,23 @@ passe de démonstration (`admin123`, etc.) ne doit rester actif en production.
 
 ## 2. Commandes
 
+Depuis votre poste (`-t` est nécessaire pour la saisie du mot de passe) :
+
 ```bash
 # Admin
-npm run compte:creer -- --login=admin-prod --role=admin
+ssh -t myserver_claude sudo banque-compte --login=admin-prod --role=admin
 
 # Product Owner
-npm run compte:creer -- --login=po-prod --role=po
+ssh -t myserver_claude sudo banque-compte --login=po-prod --role=po
 
-# Client de démonstration
-npm run compte:creer -- --login=boutique-demo --role=client \
-  --siren=123456789 --raison-sociale="Boutique Démo"
+# Client de démonstration (SIREN présent dans les données fictives)
+ssh -t myserver_claude sudo banque-compte --login=boutique-demo --role=client \
+  --siren=123456789 --raison-sociale=Demo
 ```
 
-Le mot de passe est demandé à l'invite. Il peut aussi être passé en `--password=...` (attention à
-l'historique du shell). Le script refuse un login déjà pris, un rôle inconnu, un SIREN mal formé et
-un mot de passe de moins de 8 caractères.
+La raison sociale n'est utilisée que si le SIREN n'existe pas encore ; évitez les espaces, qui sont
+découpés par `ssh`. Le script refuse un login déjà pris, un rôle inconnu, un SIREN mal formé et un
+mot de passe de moins de 8 caractères.
 
 ## 3. Vérifications après création
 

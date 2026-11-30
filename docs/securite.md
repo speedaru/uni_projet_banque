@@ -31,7 +31,7 @@ clients.
 | `httpOnly`    | `true`                                     | Inaccessible en JavaScript, limite le vol XSS |
 | `sameSite`    | `lax`                                      | Le cookie ne part pas sur un POST inter-site  |
 | `secure`      | `true` en production                       | Jamais envoyé en clair                        |
-| `trust proxy` | `1` en production                          | Nécessaire derrière Nginx pour `secure`       |
+| `trust proxy` | `1` en production                          | Nécessaire derrière Apache pour `secure`      |
 | Store         | `connect-pg-simple` en production          | Les sessions survivent à un redémarrage PM2   |
 | Secret        | `SESSION_SECRET` obligatoire en production | Refus de démarrer si absent                   |
 
@@ -79,12 +79,15 @@ donc le risque résiduel est faible. Si le portail devait grossir, on ajouterait
 - `SESSION_SECRET` doit faire 32 octets aléatoires ; l'application refuse de démarrer en
   production s'il manque.
 - La base de production utilise un utilisateur PostgreSQL dédié, pas `postgres`.
-- Le seed refuse de tourner si `NODE_ENV=production` : les mots de passe de démo ne partent pas en
-  ligne.
+- Le seed complet refuse de tourner si `NODE_ENV=production` : les mots de passe de démo ne partent
+  pas en ligne. Le mode `--donnees-seules` ne crée aucun compte et refuse d'écraser des remises.
+- En production, l'application tourne sous un utilisateur système sans `sudo`, avec une mémoire
+  plafonnée ; le `.env` n'est lisible que par lui. Chromium (export PDF) est lancé avec
+  `--no-sandbox` : il ne rend que nos propres gabarits.
 
 ## 9. Ce qu'on n'a pas fait (à assumer)
 
-- Pas de HTTPS applicatif : c'est Nginx et Let's Encrypt qui le portent, l'application ne voit que
+- Pas de HTTPS applicatif : c'est Apache et Let's Encrypt qui le portent, l'application ne voit que
   du HTTP derrière le proxy.
 - Pas d'audit de sécurité ni de test de charge.
 - Pas de politique de complexité de mot de passe au-delà de 8 caractères.

@@ -11,6 +11,7 @@ Pour le contexte complet (sujet, backlog, choix techniques détaillés, modèle 
 - [Fonctionnalités](#fonctionnalités)
 - [Prérequis](#prérequis)
 - [Installation](#installation)
+- [Déploiement](#déploiement)
 - [Structure du projet](#structure-du-projet)
 - [Workflow de contribution](#workflow-de-contribution)
 - [Documentation](#documentation)
@@ -125,6 +126,7 @@ Comptes de démonstration créés par `npm run prisma:seed` (développement loca
 | `npm run test:integration` | Lance les tests des dépôts Prisma sur une base PostgreSQL      |
 | `npm run prisma:migrate`   | Crée/applique une migration de base de données                 |
 | `npm run prisma:seed`      | Recrée les comptes et données de démonstration                 |
+| `npm run demo:donnees`     | Charge les seules données fictives, sans aucun compte          |
 | `npm run compte:creer`     | Crée un compte réel (admin, po ou client) sur la base ciblée   |
 | `npm run prisma:studio`    | Ouvre Prisma Studio (interface visuelle de la base de données) |
 
@@ -136,6 +138,12 @@ les lancer :
 TEST_DATABASE_URL="postgresql://user:pass@localhost:5432/banque_test?schema=public" npx prisma migrate deploy
 npm run test:integration
 ```
+
+## Déploiement
+
+Le portail est en ligne sur **https://portail-monetique.duckdns.org** (Apache, PM2 et PostgreSQL sur
+un VPS). Installation, mise à jour et retrait : [`docs/deploiement.md`](docs/deploiement.md). Les
+comptes de démonstration ci-dessus n'existent pas en production.
 
 ## Structure du projet
 
@@ -197,6 +205,7 @@ Pas de format imposé (pas de préfixe Epic/US obligatoire) — un message clair
 - [`docs/planning-gantt.md`](docs/planning-gantt.md) — macro-planning (prévu et réalisé) sous forme de diagramme de Gantt, avec une version image `planning-gantt.png`
 - [`docs/cahier-de-tests.md`](docs/cahier-de-tests.md) — cahier de tests (scénarios, cas, exécutions, anomalies), preuves dans `docs/preuves-tests/`
 - [`docs/securite.md`](docs/securite.md) — choix de sécurité et limites, base du paragraphe « Sécurité » du dossier
+- [`docs/deploiement.md`](docs/deploiement.md) — mise en production : architecture du serveur, mise à jour, surveillance, retrait
 - [`docs/production-comptes.md`](docs/production-comptes.md) — procédure de création des comptes réels de production
 - [`docs/backlog-suivi.md`](docs/backlog-suivi.md) — tableau de backlog et statut réel des user stories
 - [`docs/reports/`](docs/reports/) — revues de code et points d'avancement datés

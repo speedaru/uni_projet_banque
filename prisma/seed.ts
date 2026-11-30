@@ -1,12 +1,14 @@
 // Données de démonstration pour le développement local : `npm run prisma:seed`
 // Crée (ou remet à jour) un compte par profil et régénère les données monétiques
-// (remises, transactions, impayés). Ne jamais utiliser ces données en production.
+// (remises, transactions, impayés). Les comptes de démonstration ne vont jamais en production ;
+// pour une démo en ligne, `npm run demo:donnees` charge les seules données fictives.
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import bcrypt from 'bcrypt';
 
 import { PrismaClient } from '../src/generated/prisma/client';
 import { MOTIFS_IMPAYES } from '../src/lib/motifs';
+import { resolveSeedMode } from './seedMode';
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
@@ -164,13 +166,12 @@ async function seedBusinessData() {
 }
 
 async function main() {
-  // Garde-fou : ces comptes et ces données sont publics et documentés dans le README.
-  // Les exécuter sur le serveur de production créerait des accès admin/PO triviaux.
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error(
-      'Le seed de démonstration ne doit jamais être exécuté en production (NODE_ENV=production).',
-    );
-  }
+  // Garde-fou évalué avant toute écriture (voir seedMode.ts)
+  const { avecComptes } = resolveSeedMode(
+    process.argv.slice(2),
+    process.env.NODE_ENV,
+    await prisma.remise.count(),
+  );
 
   for (const { siren, raisonSociale } of entreprises) {
     await prisma.entreprise.upsert({
@@ -180,10 +181,14 @@ async function main() {
     });
   }
 
-  await seedAccounts();
+  if (avecComptes) {
+    await seedAccounts();
+  }
   await seedBusinessData();
 
-  console.log('Comptes de démonstration : admin/admin123, po/po123, client/client123');
+  if (avecComptes) {
+    console.log('Comptes de démonstration : admin/admin123, po/po123, client/client123');
+  }
 }
 
 main()

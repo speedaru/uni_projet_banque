@@ -38,6 +38,7 @@ Les parcours **N** et **H** ont été réalisés avec des scripts ponctuels qui 
 | C3                  | 04/11    | Epic 3 : impayés                          | 5   | Mohamed                | Conformes                                        |
 | C4                  | 18/11    | Epic 4 et finitions : graphiques          | 7   | Kyaz                   | 1 anomalie (ANO-03), corrigée le 23/11           |
 | C5 — reprise finale | 28–29/11 | Les 56 cas fonctionnels + production (S8) | 63  | Nassim, Iegor, Mohamed | 2 anomalies (ANO-04, ANO-05), corrigées le 29/11 |
+| C6 — mise en ligne  | 30/11    | Serveur de production (S9)                | 7   | Scripts automatisés    | Tous conformes                                   |
 
 Synthèse de la campagne C5 (dernière exécution de chaque cas) :
 
@@ -174,9 +175,25 @@ Préconditions : application compilée (`npm run build`), base temporaire suppri
 | CT-PRD-06 | H    | Exporter en PDF et XLS depuis la version compilée  | Fichiers produits                    | 3 exports réussis                           | ✅     |
 | CT-PRD-07 | H    | Démarrer sur un port déjà utilisé                  | Message d'erreur et code de sortie 1 | Conforme (après correction d'ANO-05)        | ✅     |
 
+### S9 — Serveur de production
+
+Préconditions : application déployée sur https://portail-monetique.duckdns.org ([procédure](deploiement.md)), données fictives chargées. Les cas avec connexion utilisent deux comptes temporaires (PO et client), supprimés ensuite. Le profil admin n'a pas été connecté sur le serveur.
+
+| ID        | Mode | Étapes                                              | Résultat attendu                 | Résultat obtenu                                     | Statut |
+| --------- | ---- | --------------------------------------------------- | -------------------------------- | --------------------------------------------------- | ------ |
+| CT-PRD-08 | H    | Ouvrir le site en HTTP, puis en HTTPS               | Redirection, certificat valide   | 301 vers HTTPS ; 200, certificat accepté            | ✅     |
+| CT-PRD-09 | H    | Se connecter en PO et en client                     | Espaces ouverts, cookie protégé  | Cookie `Secure`, `HttpOnly`, `SameSite=Lax`         | ✅     |
+| CT-PRD-10 | H    | Client : ouvrir un écran du PO                      | Accès refusé                     | Redirection (302)                                   | ✅     |
+| CT-PRD-11 | H    | Exporter en CSV, XLS et PDF                         | Fichiers produits                | 5 exports réussis, dont 3 PDF (moins de 2 s)        | ✅     |
+| CT-PRD-12 | H    | Redémarrer l'application, puis son service          | Session conservée                | Toujours connecté dans les deux cas                 | ✅     |
+| CT-PRD-13 | H    | Charger deux fois les données fictives              | Second chargement refusé         | Refus, 249 remises inchangées, aucun compte créé    | ✅     |
+| CT-PRD-14 | H    | Simuler le renouvellement du certificat ; port 3000 | Réussite ; port fermé à Internet | `certbot renew --dry-run` réussi ; connexion expire | ✅     |
+
+Non vérifié : le retour de l'application après un redémarrage complet du serveur (service activé au démarrage, mais serveur partagé non redémarré).
+
 ## 4. Tests automatisés (Jest / Supertest)
 
-Commande : `npm test`. Résultat du 29/11/2026 : **12 suites et 162 tests réussis**.
+Commande : `npm test`. Résultat du 30/11/2026 : **13 suites et 167 tests réussis**.
 
 Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi ses évolutions (voir l'historique Git).
 
@@ -194,6 +211,7 @@ Chaque suite a été écrite en même temps que l'epic qu'elle couvre et a suivi
 | `corrections-backlog.test.ts` | 12    | Impayés par motif, titres d'export, export de la synthèse              |
 | `finitions.test.ts`           | 9     | Blocage de connexion, pages d'erreur, accueil, évolution de trésorerie |
 | `app.test.ts`                 | 1     | Page d'accueil                                                         |
+| `seed.test.ts`                | 5     | Garde-fous du jeu de données (production, option mal saisie)           |
 
 Couverture (`npx jest --coverage`) : 87 % des instructions, 72 % des branches, 80 % des fonctions, 88 % des lignes.
 
@@ -230,6 +248,6 @@ Exécutés par les membres de l'équipe après la campagne C5, sur les points no
 
 ## 7. Hors périmètre de la campagne
 
-- **Déploiement HTTPS avec nom de domaine** : pas encore réalisé (prévu dans la marge jusqu'au 15/12).
+- **Déploiement HTTPS avec nom de domaine** : réalisé le 30/11, après la campagne C5 (voir S9). Reste le test manuel CT-M-08.
 - **Multi-devises** : décidé le 26/11 en revue de code, pas implémenté ; tout le jeu de données est en euros.
 - **Charge, performance et audit de sécurité** : non testés.
